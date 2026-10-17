@@ -31,7 +31,13 @@ Demo results are predefined keyword-based examples, not evidence of retrieval or
 
 ## Automated and manual scope
 
-Eight new tests passed during UI development: HTTP serving, request restrictions, question validation, a real subprocess using the synthetic backend, JSON/log retrieval, refusal, backend error reporting, single active execution, and citation checks. Some tests cover more than one behavior. The backend previously had 145 passing tests; 153 combined tests are expected. This record does not claim a captured 153-test run on the Mac.
+Eight new tests passed during UI development: HTTP serving, request restrictions, question validation, a real subprocess using the synthetic backend, JSON/log retrieval, refusal, backend error reporting, single active execution, and citation checks. Some tests cover more than one behavior. The complete suite of 153 tests passed on the developer's Mac on 2026-10-16, as confirmed by the supplied terminal output. Code tests do not establish real-model semantic accuracy.
+
+## Fresh public clone
+
+On 2026-10-16, after the repository became public, the developer confirmed that the interface demo worked from a fresh HTTPS clone. All three synthetic examples, source expansion and JSON download worked using Python without Docker or Ollama. This confirms the synthetic-demo startup path; real-index mode still requires separately prepared private data and local models.
+
+The [table-demo screenshot](images/home-rag-demo-table.png) shows synthetic content and the expanded supporting source. The displayed 0.1 s is fixture execution time, not an LLM inference measurement.
 
 The provided browser screenshots demonstrate the accepted desktop layout. They do not establish mobile-browser support, browser-matrix coverage, accessibility conformance, or manual recovery from a backend failure. Automated tests cover backend failure handling; it was not manually exercised in these acceptance examples.
 

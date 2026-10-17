@@ -6,6 +6,10 @@ Home RAG is a local document question-answering project built around scanned boo
 
 The current default is **evidence-first**: text answers reproduce selected source passages; supported table answers preserve the original column names and cell values. The model does not write a final free-form synthesis in this mode.
 
+![Home RAG synthetic interface demo showing a table answer and its expanded source](docs/images/home-rag-demo-table.png)
+
+*Synthetic interface demo: a predefined table answer with its source expanded. No LLM is invoked in this mode; the displayed time is not an inference benchmark.*
+
 ## Try the interface
 
 From the repository root, with **Python 3.11+ on macOS or Linux**:
@@ -97,7 +101,7 @@ On **2026-10-16**, browser acceptance on the developer's Mac confirmed:
 
 JSON download, restoring a completed execution after refresh, and restoring an execution still in progress were also checked. All three synthetic-demo examples were reviewed in the browser. These times are observations from individual local runs, including startup work, not a model benchmark.
 
-The UI adds eight HTTP/process tests, which passed during development. The combined suite is expected to contain 153 tests; run it on your checkout:
+The combined suite contains **153 passing tests**, confirmed on the developer's Mac on 2026-10-16. This includes eight UI HTTP/process tests. These code tests do not measure real-model semantic accuracy. Run them on your checkout:
 
 ```bash
 pipenv run python -m unittest discover -s tests -p 'test_*.py' -v
@@ -110,6 +114,8 @@ pipenv run python scripts/evaluate_rag.py
 ```
 
 See the [backend checkpoint](docs/evaluation/evidence_first_2026-10-12.md) and [UI acceptance record](docs/UI_ACCEPTANCE.md) for scope and limitations.
+
+The developer also confirmed the three synthetic examples, source expansion and JSON download from a fresh public GitHub clone on 2026-10-16, using only Python without Docker or Ollama.
 
 ## Current limits
 
@@ -127,6 +133,7 @@ See the [backend checkpoint](docs/evaluation/evidence_first_2026-10-12.md) and [
 | UI setup and operation | [README_UI.md](README_UI.md) |
 | Repository walkthrough | [GitHub demo guide](docs/GITHUB_DEMO.md) |
 | UI acceptance | [UI_ACCEPTANCE.md](docs/UI_ACCEPTANCE.md) |
+| Portfolio and CV summary | [PORTFOLIO_SUMMARY.md](docs/PORTFOLIO_SUMMARY.md) |
 | Query orchestration | [README_ask.md](README_ask.md) |
 | Evidence-first answers | [README_evidence_first.md](README_evidence_first.md) |
 | Regression evaluation | [README_evaluation.md](README_evaluation.md) |

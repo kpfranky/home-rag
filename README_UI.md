@@ -12,7 +12,7 @@ pipenv run python -m unittest discover -s tests -p 'test_*.py' -v
 pipenv run python scripts/serve_ui.py
 ```
 
-Otwórz http://127.0.0.1:8765 w przeglądarce. Serwer działa wyłącznie na loopback. Ctrl+C w terminalu zatrzymuje serwer i aktywną grupę procesów backendu. Przy pierwszym uruchomieniu testów spodziewane 153 testy (dotychczasowe 145 + osiem nowych).
+Otwórz http://127.0.0.1:8765 w przeglądarce. Serwer działa wyłącznie na loopback. Ctrl+C w terminalu zatrzymuje serwer i aktywną grupę procesów backendu. Pełny zestaw 153 testów przeszedł na Macu 2026-10-16 (145 testów backendu + osiem testów UI).
 
 Strona nie korzysta z zewnętrznych skryptów, fontów, CDN ani analityki. Pytania i źródła w trybie rzeczywistym obsługuje lokalny backend. Adres Ollama można zmienić przez --api-url; domyślnie pozostaje localhost.
 
@@ -21,6 +21,8 @@ Strona nie korzysta z zewnętrznych skryptów, fontów, CDN ani analityki. Pytan
 ```bash
 python3 scripts/serve_ui.py --demo
 ```
+
+Uruchomienie ze świeżego klonu publicznego repozytorium potwierdzono 2026-10-16: wszystkie trzy przykłady, rozwijanie źródeł i pobieranie JSON. W tym trybie wystarcza Python; Docker i Ollama nie są potrzebne.
 
 Tryb DEMO korzysta wyłącznie z syntetycznego dokumentu „Archiwum domowe”. Nie potrzebuje Pipenv, Dockera, modelu, OCR ani plików książki. Obsługuje przyciski przykładowe; inne pytania zwykle zwracają odmowę. To celowo prosty backend oparty na stałych przykładach i słowach kluczowych. Nie jest wyszukiwaniem semantycznym, inferencją LLM ani pomiarem jakości RAG. Interfejs stale pokazuje oznaczenie DEMO, odpowiedzi mają composition=demo-fixture, a pliki wykonania demo=true. Nie używaj czasu trybu demo jako benchmarku AI.
 
