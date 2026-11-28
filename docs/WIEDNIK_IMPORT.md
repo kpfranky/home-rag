@@ -2,7 +2,8 @@
 
 [Manifest](../imports/wiednik-pl.json) opisuje pierwszy import z przypiętego
 commita `home-rag` do `home-rag-public`. Zawiera mapę wejść, ścieżek docelowych
-i hashy. Importer i konfiguracja wdrożenia powstaną w osobnych zadaniach.
+i hashy. Import wykonuje skrypt opisany poniżej. Konfiguracja wdrożenia
+pozostaje osobnym zadaniem.
 
 ## Własność i aktualizacja
 
@@ -17,20 +18,58 @@ i hashy. Importer i konfiguracja wdrożenia powstaną w osobnych zadaniach.
   pozwala zachować oba zestawy skryptów. Zmiany chronionych ścieżek należą
   do osobnych zadań w repo publicznym.
 
-Przed zapisem przyszły importer ma odczytać pliki bezpośrednio z obiektów
-Git w przypiętym commicie, sprawdzić ich typ i SHA256 oraz przygotować diff
-do przeglądu. Dla pierwszego importu `previous_target_sha256: null` oznacza
-oczekiwany brak celu. Przy kolejnym imporcie każdy zarządzany cel musi
-zgadzać się z hashem zapisanym w poprzednim manifeście. Rozbieżność zatrzymuje
-cały import przed zapisem. Dodanie lub usunięcie zarządzanej ścieżki wymaga
-jawnego wpisu w diffie. Nadpisywanie istniejących `bootstrap-only` i ścieżek
-chronionych jest zabronione.
+Przed zapisem importer odczytuje pliki bezpośrednio z obiektów Git
+w przypiętym commicie, sprawdza ich typ i SHA256 oraz pokazuje diff.
+Przy pierwszym imporcie `previous_target_sha256: null` oznacza oczekiwany
+brak celu. Przy kolejnym imporcie zarządzany cel musi zgadzać się z hashem
+z poprzedniego potwierdzenia. Rozbieżność zatrzymuje import przed zapisem.
+Nadpisywanie istniejących `bootstrap-only` i ścieżek chronionych jest zabronione.
 
-Importer ma odrzucać ścieżki absolutne, niekanoniczne, wychodzące poza
+Importer odrzuca ścieżki absolutne, niekanoniczne, wychodzące poza
 właściwy katalog, zduplikowane źródła lub cele, kolizje po ujednoliceniu
 wielkości liter oraz niezatwierdzone dowiązania. Kontrola obejmuje tryb bloba
 Git i składniki ścieżki docelowej. Ten manifest nie dopuszcza żadnych
 dowiązań w ścieżkach importu.
+
+## Użycie importera
+
+Uruchom z głównego katalogu publicznego repozytorium na Linuxie lub macOS.
+Domyślny tryb pokazuje plan, diff i blokady bez zapisu.
+
+### Podgląd
+
+    python3 -B scripts/import_wiednik.py --source-repo ../home-rag
+
+Domyślny zakres to runtime i pliki bootstrap-only. Opcja
+`--scope verification` wybiera pliki weryfikacyjne i sprawdza ich
+zależności spoza tego zakresu w repo docelowym. `--scope all` łączy oba
+zakresy. Artefakty z `external_artifacts` są dostarczane osobno.
+Wybrany plik ze statusem `pending` pojawia się w planie jako blokada.
+Zatwierdzony zapis wymaga jawnego `--apply`. Importer nie interpretuje
+tej flagi jako zgody na pliki `pending`.
+
+### Potwierdzenie i kolejne importy
+
+Po udanym zapisie importer tworzy `imports/wiednik-pl.receipt.json`.
+Potwierdzenie zawiera SHA256 użytego manifestu, commit źródłowy, listę
+plików skopiowanych w tym przebiegu i rejestr hashy dotychczasowych plików.
+Przy kolejnej operacji wpisz SHA256 bajtów poprzedniego potwierdzenia jako
+`previous_import`. Dla aktualizowanych plików zarządzanych wpisz ich
+wcześniejsze hashe jako `previous_target_sha256`. Dla nowych plików
+zachowaj `null`. Pliki już zainicjalizowane jako bootstrap-only importer
+oznacza `KEEP`, także po ich edycji przez właściciela. Sam importer
+pozostawia manifest i zgody bez zmian. `target_base_commit` dokumentuje
+historyczny punkt odniesienia. Bieżący HEAD może wskazywać późniejszy
+commit, w tym commit dodający manifest.
+
+Importer nie usuwa plików pominiętych w późniejszym manifeście.
+Przed zapisem weryfikuje cały zakres, a potwierdzenie zapisuje na końcu.
+Przy błędzie cofa własne zapisy. Rozpoznaną równoczesną zmianę użytkownika
+zachowuje, a przy niepełnym wycofaniu podaje ścieżkę do kopii zapasowych.
+Blokada obejmuje równoległe uruchomienia importera. Na czas zapisu
+pozostaw pliki i katalogi docelowe bez zmian z innych procesów. Operacja
+wymaga jednego systemu plików dla repozytorium i celów zapisu. Nagłe
+zakończenie procesu lub awaria systemu może wymagać ręcznego odzyskania.
 
 ## Katalog roboczy i granice uruchomienia
 
