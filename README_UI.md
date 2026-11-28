@@ -6,8 +6,9 @@ Pole pytania, trzy etapy postępu, odpowiedź, odnośniki do źródeł, rozwijan
 
 Wymagania: Python 3.11+, istniejące środowisko projektu, uruchomiony Docker i lokalna Ollama, model qwen3.5:4b, obraz home-rag-embedding:0.1.0 oraz indeks data/pages/sample_book_100_ocr/table_v010 wraz z embedding_report.json. Tak samo jak przy działającym ask.py. Pakiet nie instaluje zależności.
 
+Uruchom polecenia z katalogu głównego tego repozytorium (`home-rag-public`).
+
 ```bash
-cd ~/projects/home-rag
 pipenv run python -m unittest discover -s tests -p 'test_*.py' -v
 pipenv run python scripts/serve_ui.py
 ```
@@ -17,6 +18,8 @@ Otwórz http://127.0.0.1:8765 w przeglądarce. Serwer działa wyłącznie na loo
 Strona nie korzysta z zewnętrznych skryptów, fontów, CDN ani analityki. Pytania i źródła w trybie rzeczywistym obsługuje lokalny backend. Adres Ollama można zmienić przez --api-url; domyślnie pozostaje localhost.
 
 ## Demonstracja dla osoby oglądającej repo
+
+Uruchom polecenie z katalogu głównego tego repozytorium (`home-rag-public`).
 
 ```bash
 python3 scripts/serve_ui.py --demo

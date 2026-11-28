@@ -1,16 +1,18 @@
-# Home RAG
+# Home RAG Public
 
-**Ask questions about scanned documents, inspect the evidence, and keep the entire workflow local.**
+**Try the local Home RAG interface with a synthetic document.**
 
 Home RAG is a local document question-answering project built around scanned books and publications. It connects OCR and document structure processing to multilingual retrieval, evidence selection with a local model, deterministic table answers, and a browser interface with exact source quotes.
 
-The current default is **evidence-first**: text answers reproduce selected source passages; supported table answers preserve the original column names and cell values. The model does not write a final free-form synthesis in this mode.
+This repository owns the public demo UI and documentation. It is also the intended home for the demo deployment configuration and approved public corpus. Shared runtime updates come one way from a pinned revision of the separate `home-rag` development repository.
+
+For the real local pipeline, the default is **evidence-first**: text answers reproduce selected source passages; supported table answers preserve the original column names and cell values. The model does not write a final free-form synthesis in this mode.
 
 ![Home RAG synthetic interface demo showing a table answer and its expanded source](docs/images/home-rag-demo-table.png)
 
 *Synthetic interface demo: a predefined table answer with its source expanded. No LLM is invoked in this mode; the displayed time is not an inference benchmark.*
 
-## Try the interface
+## Available now — local interface demo
 
 From the repository root, with **Python 3.11+ on macOS or Linux**:
 
@@ -85,7 +87,7 @@ Use `--index-dir` to select another prepared index inside the project. The UI an
 
 After local models and images are provisioned, the default query path uses local services. Embedding containers run with network access disabled. Initial dependency/model setup may require downloads.
 
-## Validation and observed results
+## Historical validation results
 
 The backend checkpoint on **2026-10-12** had **145 passing code tests**. Its 15-case regression suite completed with **0 execution errors and 0 lexical-check alerts**. The cases cover text, signatures, lists, table values, paraphrases and out-of-scope refusals.
 
@@ -101,7 +103,7 @@ On **2026-10-16**, browser acceptance on the developer's Mac confirmed:
 
 JSON download, restoring a completed execution after refresh, and restoring an execution still in progress were also checked. All three synthetic-demo examples were reviewed in the browser. These times are observations from individual local runs, including startup work, not a model benchmark.
 
-The combined suite contains **153 passing tests**, confirmed on the developer's Mac on 2026-10-16. This includes eight UI HTTP/process tests. These code tests do not measure real-model semantic accuracy. Run them on your checkout:
+The developer recorded **153 passing tests** on 2026-10-16, including eight UI HTTP/process tests. These code tests cover software behavior. To verify your checkout:
 
 ```bash
 pipenv run python -m unittest discover -s tests -p 'test_*.py' -v
@@ -126,6 +128,10 @@ The developer also confirmed the three synthetic examples, source expansion and 
 - OCR can affect text and printed-page labels. PDF-page references remain separately visible.
 - The UI does not upload/index documents, open original PDF scans, provide persistent history across server restarts, or serve multiple concurrent users.
 
+## Planned — Wiednik PL hybrid demo
+
+The planned public-document demo uses the Polish European Court of Auditors report 28/2023, subject to corpus approval for this release. The implementation is in the development repository. Its HTTP mode runs retrieval locally and sends the question and selected excerpts to OpenAI for evidence selection. The public runtime import, corpus, and deployment configuration are pending.
+
 ## Documentation
 
 | Topic | Document |
@@ -140,6 +146,8 @@ The developer also confirmed the three synthetic examples, source expansion and 
 | Table review and corrections | [README_table_reviews.md](README_table_reviews.md) |
 | Printed-page metadata | [README_page_metadata.md](README_page_metadata.md) |
 
-The numbered and fix-specific README files preserve implementation notes from earlier iterations. This main README describes the current default workflow.
+## Historical experiments and delivery notes
+
+Numbered and fix-specific READMEs record instructions and results for earlier revisions. Use the local interface instructions above to run this checkout.
 
 Generated execution files live under `data/runs/` and evaluation outputs under `data/evaluations/`. Keep private source documents and generated run data out of the public repository. The synthetic interface demo provides a shareable walkthrough without distributing the source book.
