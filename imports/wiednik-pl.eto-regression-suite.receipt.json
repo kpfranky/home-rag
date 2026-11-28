@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "artifact_id": "eto_regression_suite",
+  "source_repository": "home-rag",
+  "source_commit": "5b72e0cc09bc3e053c55ab5f2570a5d42e279455",
+  "source": "config/evaluation/wiednik_pl_eca_2023_28_v1.json",
+  "target": "runtime/wiednik/config/evaluation/wiednik_pl_eca_2023_28_v1.json",
+  "sha256": "f6a691624d195fcacb6b1a9d11a179c7a8c8162cc3da7c37b1eeb5d3c06ec9cc",
+  "manifest_sha256": "1a3dc0394c33fd48016607ee42638c68880de5a495934f4e0c78656aae7bcdb2",
+  "runtime_import_receipt_sha256": "05a4b97d68f838a339f07d5859974b761fbd6533bfba499ebe38b78e9454e07c",
+  "attribution": "docs/ETO_ATTRIBUTION.md"
+}

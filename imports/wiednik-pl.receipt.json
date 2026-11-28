@@ -1,0 +1,312 @@
+{
+  "copied": [
+    "runtime/wiednik/scripts/answer_presentation.py",
+    "runtime/wiednik/scripts/answer_question.py",
+    "runtime/wiednik/scripts/apply_chart_issue_policy.py",
+    "runtime/wiednik/scripts/ask.py",
+    "runtime/wiednik/scripts/ask_wiednik.py",
+    "runtime/wiednik/scripts/ask_wiednik_openai.py",
+    "runtime/wiednik/scripts/assess_sources.py",
+    "runtime/wiednik/scripts/assessment_prompt.py",
+    "runtime/wiednik/scripts/build_reviewed_chart_data.py",
+    "runtime/wiednik/scripts/build_reviewed_diagram_data.py",
+    "runtime/wiednik/scripts/build_reviewed_photo_data.py",
+    "runtime/wiednik/scripts/chart_evidence.py",
+    "runtime/wiednik/scripts/compare_wiednik_openai.py",
+    "runtime/wiednik/scripts/diagram_evidence.py",
+    "runtime/wiednik/scripts/embed_chunks.py",
+    "runtime/wiednik/scripts/evaluate_rag.py",
+    "runtime/wiednik/scripts/evaluate_wiednik.py",
+    "runtime/wiednik/scripts/grounded_evidence.py",
+    "runtime/wiednik/scripts/native_evidence_policy.py",
+    "runtime/wiednik/scripts/openai_evidence_client.py",
+    "runtime/wiednik/scripts/photo_evidence.py",
+    "runtime/wiednik/scripts/report_boundaries.py",
+    "runtime/wiednik/scripts/search_chunks.py",
+    "runtime/wiednik/scripts/serve_wiednik.py",
+    "runtime/wiednik/scripts/source_citations.py",
+    "runtime/wiednik/scripts/table_columns.py",
+    "runtime/wiednik/scripts/table_scope.py",
+    "runtime/wiednik/scripts/wiednik_presentation.py",
+    "runtime/wiednik/scripts/wiednik_public_presentation.py",
+    "runtime/wiednik/web/wiednik.html",
+    "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json",
+    "runtime/wiednik/tests/test_wiednik_http.py",
+    "runtime/wiednik/tests/test_wiednik_openai.py",
+    "runtime/wiednik/tests/test_wiednik_openai_live.py",
+    "runtime/wiednik/tests/test_wiednik_presentation.py",
+    "runtime/wiednik/tests/test_wiednik_native_evidence.py",
+    "runtime/wiednik/tests/test_wiednik_year_context.py",
+    "runtime/wiednik/scripts/smoke_wiednik_http.py",
+    "runtime/wiednik/scripts/evaluate_wiednik_openai.py",
+    "runtime/wiednik/tests/fixtures/wiednik_native_evidence_v1.json",
+    "runtime/wiednik/tests/fixtures/wiednik_year_context_v1.json",
+    "runtime/wiednik/tests/test_wiednik_public_http.py",
+    "runtime/wiednik/scripts/evaluate_wiednik_http.py"
+  ],
+  "files": {
+    "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json": {
+      "git_mode": "100644",
+      "sha256": "53788332957866abc7576fefabc6829a21926588ee279dc65bf6c659ee1f7e10",
+      "source": "config/demo/wiednik_pl/eca_2023_28.json",
+      "update": "bootstrap-only"
+    },
+    "runtime/wiednik/scripts/answer_presentation.py": {
+      "git_mode": "100644",
+      "sha256": "23ab9acce929a59458ce6e27180e36f5304aae8f54dd82a81b3235a33d8cc0b2",
+      "source": "scripts/answer_presentation.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/answer_question.py": {
+      "git_mode": "100644",
+      "sha256": "fd90d4b5055cf48c4493e1d5ac690b36e72ccfb8241d1036cbb6f5a0825872dc",
+      "source": "scripts/answer_question.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/apply_chart_issue_policy.py": {
+      "git_mode": "100644",
+      "sha256": "2c22cd10174aed0e7d948c74a372cdc48acbe9959be087216ee89dd7fadab746",
+      "source": "scripts/apply_chart_issue_policy.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/ask.py": {
+      "git_mode": "100644",
+      "sha256": "04a2d034efbb12435018e6a86dff5cf00e6e20e0c12a26cc387e831d87949b2b",
+      "source": "scripts/ask.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/ask_wiednik.py": {
+      "git_mode": "100644",
+      "sha256": "faa1290757e2e7af57742e634c4b2cbc9b8bcbdb4cc18d7d2431fb0ccad88cc4",
+      "source": "scripts/ask_wiednik.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/ask_wiednik_openai.py": {
+      "git_mode": "100644",
+      "sha256": "9aa4db0e7682d62c8e68f7743a89fef4b23b12bec75072c812b592033b680391",
+      "source": "scripts/ask_wiednik_openai.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/assess_sources.py": {
+      "git_mode": "100644",
+      "sha256": "db26c4ebf9d98d1f74f3d6f58523f75bee0b6df3660f9e6439a115dfb98a5360",
+      "source": "scripts/assess_sources.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/assessment_prompt.py": {
+      "git_mode": "100644",
+      "sha256": "a3778f27dba8660758cec6791ddbbea4520a442c5a84a2ee483b6068b8271079",
+      "source": "scripts/assessment_prompt.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/build_reviewed_chart_data.py": {
+      "git_mode": "100644",
+      "sha256": "10a5ad2942599cc078c2e7f56d93b047c19c9152d2796eede95807a870604b8b",
+      "source": "scripts/build_reviewed_chart_data.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/build_reviewed_diagram_data.py": {
+      "git_mode": "100644",
+      "sha256": "90923408030d7011a837d8c285b67782e30cf708e2f3d6bf4b1996f2c3b35eba",
+      "source": "scripts/build_reviewed_diagram_data.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/build_reviewed_photo_data.py": {
+      "git_mode": "100644",
+      "sha256": "9af2366278fcda7c45f9420fbee7a2715b1cdefe29de5ea41fec83e673b3b530",
+      "source": "scripts/build_reviewed_photo_data.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/chart_evidence.py": {
+      "git_mode": "100644",
+      "sha256": "cbd5ad030795312618b98018ec00b65269fe73acf91272851fffbf32f227a9e4",
+      "source": "scripts/chart_evidence.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/compare_wiednik_openai.py": {
+      "git_mode": "100644",
+      "sha256": "43da7df4ffda9ca00dfe973f4ff5245e56759c78efea9b92dd3f5265546be341",
+      "source": "scripts/compare_wiednik_openai.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/diagram_evidence.py": {
+      "git_mode": "100644",
+      "sha256": "9b4d16e550b1942c47b43f10264f99dd1e5a8dbd6a4e206a62a06b2c358347e0",
+      "source": "scripts/diagram_evidence.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/embed_chunks.py": {
+      "git_mode": "100644",
+      "sha256": "a2f896d535817d2e6b067b3559634a5253866ddead31368dc4d928d8db57d5e3",
+      "source": "scripts/embed_chunks.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/evaluate_rag.py": {
+      "git_mode": "100644",
+      "sha256": "31c2be34116d36349184eb2791be87eeee46a4014ee3e10f54fa675d3841b64e",
+      "source": "scripts/evaluate_rag.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/evaluate_wiednik.py": {
+      "git_mode": "100644",
+      "sha256": "27540d7a770a86ba662b0b40c9fa0e13ccb2d66da3d5e83c7253a3a6cf023afc",
+      "source": "scripts/evaluate_wiednik.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/evaluate_wiednik_http.py": {
+      "git_mode": "100644",
+      "sha256": "77cbceed605c998a9ccaac69baa3437e083d863e299987de2d0e60fe4296aa0d",
+      "source": "scripts/evaluate_wiednik_http.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/evaluate_wiednik_openai.py": {
+      "git_mode": "100644",
+      "sha256": "913f35badf4a1aa3ca3a3b62dcf1abdd216e597a9cbdec4049963668f826a9cc",
+      "source": "scripts/evaluate_wiednik_openai.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/grounded_evidence.py": {
+      "git_mode": "100644",
+      "sha256": "3726c32024bd3801096f40501d050b68a01e831a8c8a07864ad55eaf9f320119",
+      "source": "scripts/grounded_evidence.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/native_evidence_policy.py": {
+      "git_mode": "100644",
+      "sha256": "e1a7dd60042d95ec506e68abc86bbcacf681db87e320d02871520b90afe7a350",
+      "source": "scripts/native_evidence_policy.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/openai_evidence_client.py": {
+      "git_mode": "100644",
+      "sha256": "91e76ae6a433424d573c9414f21df8ae8b5255a1b277cc3c8d5197f9998fbff1",
+      "source": "scripts/openai_evidence_client.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/photo_evidence.py": {
+      "git_mode": "100644",
+      "sha256": "843395e8d4c98b30223997a6481624b3f24a63fdee7792bbc0321a206c4e4806",
+      "source": "scripts/photo_evidence.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/report_boundaries.py": {
+      "git_mode": "100644",
+      "sha256": "e7088feb7cb66420d6b7e10cc341d2cec655e395061be89ea2152db7e828c5e1",
+      "source": "scripts/report_boundaries.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/search_chunks.py": {
+      "git_mode": "100644",
+      "sha256": "f3dcfb18f78a0cd0ad84d81c865437d9356d3b5a167c182f61b7689b2587165c",
+      "source": "scripts/search_chunks.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/serve_wiednik.py": {
+      "git_mode": "100644",
+      "sha256": "4af9ae7f01161843fe17b6b46c94116da8660c863ac831ad11e1467979f11e23",
+      "source": "scripts/serve_wiednik.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/smoke_wiednik_http.py": {
+      "git_mode": "100644",
+      "sha256": "52b8510d3ec01d6bd8a91c3dcb5588e00e1a65d466cfa4b9b8f82f80f012def5",
+      "source": "scripts/smoke_wiednik_http.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/source_citations.py": {
+      "git_mode": "100644",
+      "sha256": "76c6e596cd4ce9baf8fedc89d7b9d479eb68411ed7c4678d33334690842f1849",
+      "source": "scripts/source_citations.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/table_columns.py": {
+      "git_mode": "100644",
+      "sha256": "a5a2161bf0eee350895010b236a1deb9e62b3f91ee31989c5977090ea6e6fdcc",
+      "source": "scripts/table_columns.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/table_scope.py": {
+      "git_mode": "100644",
+      "sha256": "2dfdfb7bdb7ca248f6a1176951f5de17b3c3d178f3edbcb01d0ce14f2cbe3850",
+      "source": "scripts/table_scope.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/wiednik_presentation.py": {
+      "git_mode": "100644",
+      "sha256": "7592c6dadd1899151e045a4627cc40d420c611b07ff3f65a0b14d5a07df1365e",
+      "source": "scripts/wiednik_presentation.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/wiednik_public_presentation.py": {
+      "git_mode": "100644",
+      "sha256": "16cebd980f5e836264b9ec2d019617f6e2846e4c1922663e582fff1988b03f52",
+      "source": "scripts/wiednik_public_presentation.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/tests/fixtures/wiednik_native_evidence_v1.json": {
+      "git_mode": "100644",
+      "sha256": "9b52e313bbdd4e7a2f7d0497224814960666657a37305ec670010d49d5aebb0b",
+      "source": "tests/fixtures/wiednik_native_evidence_v1.json",
+      "update": "managed"
+    },
+    "runtime/wiednik/tests/fixtures/wiednik_year_context_v1.json": {
+      "git_mode": "100644",
+      "sha256": "f6b87ba0e33760f0f4e02076684c93aca10871fbae45f3cff46b0c8289101b00",
+      "source": "tests/fixtures/wiednik_year_context_v1.json",
+      "update": "managed"
+    },
+    "runtime/wiednik/tests/test_wiednik_http.py": {
+      "git_mode": "100644",
+      "sha256": "1b690bb27c5450ef6f72edba898e564d0c4c39db08ddd3798f39e6718a5ed4c4",
+      "source": "tests/test_wiednik_http.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/tests/test_wiednik_native_evidence.py": {
+      "git_mode": "100644",
+      "sha256": "b470b50bdfdfe4f46b34d39c90b9644ead87bfa349e4ed299638d9a4583ad7d5",
+      "source": "tests/test_wiednik_native_evidence.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/tests/test_wiednik_openai.py": {
+      "git_mode": "100644",
+      "sha256": "28c6fad27665a72f2ad3e68fabb54ddcdca985d98c9824d260a19dc54900bfd1",
+      "source": "tests/test_wiednik_openai.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/tests/test_wiednik_openai_live.py": {
+      "git_mode": "100644",
+      "sha256": "a590ee8fa21391fbe7db67fd1accb90401c66115a765f318182e9d687610ede3",
+      "source": "tests/test_wiednik_openai_live.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/tests/test_wiednik_presentation.py": {
+      "git_mode": "100644",
+      "sha256": "5528e1bff16e2c1663c1a812b5cfe05b3bc4ab474d16edce1ea6b3ee25bec085",
+      "source": "tests/test_wiednik_presentation.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/tests/test_wiednik_public_http.py": {
+      "git_mode": "100644",
+      "sha256": "4cf3b4f4272538e1bbce2218ed28912ec0bdede95c5e7ab9ed874f4f91b7fb25",
+      "source": "tests/test_wiednik_public_http.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/tests/test_wiednik_year_context.py": {
+      "git_mode": "100644",
+      "sha256": "deed5e195d0f76866ab21a3a603b0410646563b1302018496eaed96468c80d60",
+      "source": "tests/test_wiednik_year_context.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/web/wiednik.html": {
+      "git_mode": "100644",
+      "sha256": "3b595c9e1482ba7a3f01c971ae88962b39b7c13e23f832792051beba7855b09d",
+      "source": "web/wiednik.html",
+      "update": "bootstrap-only"
+    }
+  },
+  "manifest_sha256": "e0dd0b76318e17e7750f77afcc826441c580d2349d6f5fca5b3c80e07fb3aed7",
+  "previous_import": null,
+  "schema_version": 1,
+  "scope": "all",
+  "source_commit": "5b72e0cc09bc3e053c55ab5f2570a5d42e279455"
+}

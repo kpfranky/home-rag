@@ -271,8 +271,11 @@
       "owner": "home-rag-public",
       "update": "bootstrap-only",
       "previous_target_sha256": null,
-      "distribution": "pending",
-      "pending_reason": "Zatwierdzenie pierwszego przeniesienia publicznego UI."
+      "distribution": "approved",
+      "review": {
+        "basis": "Lokalny przegląd przypiętego bloba. UI zawiera pytania testowe i względny endpoint; bez cytatów, sekretów, danych osobowych i adresów infrastruktury. Użytkownik zatwierdził import.",
+        "attribution": "docs/ETO_ATTRIBUTION.md"
+      }
     },
     {
       "source": "config/demo/wiednik_pl/eca_2023_28.json",
@@ -281,8 +284,11 @@
       "owner": "home-rag-public",
       "update": "bootstrap-only",
       "previous_target_sha256": null,
-      "distribution": "pending",
-      "pending_reason": "Zatwierdzenie profilu i przypiętego korpusu demonstracyjnego."
+      "distribution": "approved",
+      "review": {
+        "basis": "Lokalny przegląd profilu: metadane ETO, hashe i względna ścieżka indeksu. Użytkownik zatwierdził profil; zgoda nie obejmuje indeksu ani innych dostaw.",
+        "attribution": "docs/ETO_ATTRIBUTION.md"
+      }
     }
   ],
   "verification_files": [
@@ -418,8 +424,11 @@
       "previous_target_sha256": null,
       "scope": "offline-fixture",
       "requires": [],
-      "distribution": "pending",
-      "pending_reason": "Przegląd treści fixture przed dystrybucją."
+      "distribution": "approved",
+      "review": {
+        "basis": "Przegląd pochodzenia i noty praw autorskich ETO. 17 unikalnych fragmentów zgodnych z lokalnym PDF o przypiętym SHA256; w fixture nie stwierdzono materiałów oznaczonych jako utwory osób trzecich. Użytkownik zatwierdził import z atrybucją.",
+        "attribution": "docs/ETO_ATTRIBUTION.md"
+      }
     },
     {
       "source": "tests/fixtures/wiednik_year_context_v1.json",
@@ -430,8 +439,11 @@
       "previous_target_sha256": null,
       "scope": "offline-fixture",
       "requires": [],
-      "distribution": "pending",
-      "pending_reason": "Przegląd treści fixture przed dystrybucją."
+      "distribution": "approved",
+      "review": {
+        "basis": "Przegląd pochodzenia i noty praw autorskich ETO. Trzy fragmenty zgodne z lokalnym PDF o przypiętym SHA256, w tym AVG01/S2 na s. 21; w fixture nie stwierdzono materiałów oznaczonych jako utwory osób trzecich. Użytkownik zatwierdził import z atrybucją.",
+        "attribution": "docs/ETO_ATTRIBUTION.md"
+      }
     },
     {
       "source": "tests/test_wiednik_public_http.py",
@@ -557,8 +569,11 @@
       "role": "regression-only",
       "sha256": "f6a691624d195fcacb6b1a9d11a179c7a8c8162cc3da7c37b1eeb5d3c06ec9cc",
       "required_for_http": false,
-      "distribution": "pending",
-      "pending_reason": "Zatwierdzenie dystrybucji zestawu regresji wraz z baseline."
+      "distribution": "approved",
+      "review": {
+        "basis": "Użytkownik zatwierdził przypięty blob po przeglądzie całego zestawu i porównaniu odpowiedzi z pkt 35–37 polskiego raportu ETO 28/2023. Zestaw obejmuje opracowane pytania, parafrazy i dane liczbowe; bez reprodukcji grafik.",
+        "attribution": "docs/ETO_ATTRIBUTION.md"
+      }
     },
     {
       "id": "e5_model",

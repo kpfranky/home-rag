@@ -1,0 +1,10 @@
+{
+  "schema_name": "wiednik-document-profile",
+  "schema_version": 1,
+  "document_id": "eca_sr_2023_28_pl",
+  "publisher": "Europejski Trybunał Obrachunkowy",
+  "title": "Sprawozdanie specjalne 28/2023 „Zamówienia publiczne w UE”",
+  "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+  "index_sha256": "c3cbcf9c39aa11a7b1af783d5dea12dbf52b6d9ac963bf5b6f056064ab2d84c7",
+  "index_dir": "data/indexes/wiednik_pl/eca_2023_28_v010"
+}

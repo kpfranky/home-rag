@@ -1,0 +1,1119 @@
+{
+  "PAR01": {
+    "query": "O ile punktów procentowych wzrósł w UE odsetek postępowań z jedną ofertą od 2011 do 2021 roku?",
+    "sources": [
+      {
+        "source_id": "S1",
+        "chunk_id": "eca_sr_2023_28_pl:p0021:b0001:1:976fc70a893c0f96bd050e3a",
+        "chunk": {
+          "block_ids": [
+            "p0021:b0001"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0021:b0001:1:976fc70a893c0f96bd050e3a",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            21
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.08000183105469,
+                82.99773406982422,
+                508.9920349121094,
+                176.4238739013672
+              ],
+              "block_id": "p0021:b0001",
+              "page_number": 21
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0021:b0001"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "36 W latach 2011–2021 odsetek postępowań o udzielenie zamówienia, w których złożono tylko jedną ofertę, wzrósł znacząco na jednolitym rynku UE – z poziomu 23,5% (w 2011 r.) do 41,8% (w 2021 r.). W tym samym okresie niemal dwukrotnie zmalała średnia liczba oferentów uczestniczących w postępowaniu o udzielenie zamówienia – z poziomu 5,7 do 3,2 (rys. 5)."
+        }
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "eca_sr_2023_28_pl:p0022:b0002:1:122c3d7e5705958e2d7e7611",
+        "chunk": {
+          "block_ids": [
+            "p0022:b0002"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0022:b0002:1:122c3d7e5705958e2d7e7611",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            22
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.07999420166016,
+                82.99773406982422,
+                510.3088684082031,
+                279.2637023925781
+              ],
+              "block_id": "p0022:b0002",
+              "page_number": 22
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0022:b0002"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "37 Kontrolerzy zaobserwowali również znaczne różnice między państwami członkowskimi: najsilniejszy trend rosnący wystąpił w przypadku Austrii, Danii, Grecji, Niderlandów i Słowenii. Jedynymi państwami członkowskimi, gdzie odsetek postępowań, w których złożono tylko jedną ofertę, zmalał, są: Chorwacja (po wstąpieniu do UE i wejściu na jednolity rynek), Malta i Słowacja. Z danych wynika także, że ogólny odsetek takich postępowań przyjmuje bardzo różny poziom. Według stanu na koniec 2021 r. udział postępowań, w których złożono tylko jedną ofertę, nie przekraczał 20% wszystkich postępowań w zaledwie trzech państwach członkowskich (w Finlandii, na Malcie i w Szwecji), natomiast na Cyprze, w Polsce i Słowenii wynosił ponad 50%. W tabeli wyników odsetek na poziomie 20% uznawany jest za wysoki (zob. rys. 6)."
+        }
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "eca_sr_2023_28_pl:p0055:b0005:1:bded0b156862e97a2d3811ae",
+        "chunk": {
+          "block_ids": [
+            "p0055:b0005"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0055:b0005:1:bded0b156862e97a2d3811ae",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            55
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.08000183105469,
+                388.87774658203125,
+                510.66961669921875,
+                482.3039855957031
+              ],
+              "block_id": "p0055:b0005",
+              "page_number": 55
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0055:b0005"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "110 Niemal 40% zamówień udzielono w postępowaniach, w których uczestniczył tylko jeden oferent. Z analizy danych przeprowadzonej przez Trybunał wynika także, że w latach 2011–2021 w państwach członkowskich UE-27 odsetek takich postępowań wzrósł prawie dwukrotnie, podczas gdy średnia liczba oferentów uczestniczących w postępowaniu zmniejszyła się niemal dwa razy (zob. pkt 35–36)."
+        }
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "eca_sr_2023_28_pl:p0018:b0003:1:b641f6d0f04de7d3a95ddc65",
+        "chunk": {
+          "block_ids": [
+            "p0018:b0003"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0018:b0003:1:b641f6d0f04de7d3a95ddc65",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            18
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.08000183105469,
+                222.67771911621094,
+                510.3121643066406,
+                470.4238586425781
+              ],
+              "block_id": "p0018:b0003",
+              "page_number": 18
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0018:b0003"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "33 W 2021 r. zamówienia udzielone bez zaproszenia do składania ofert stanowiły 15,8% wszystkich postępowań o udzielenie zamówienia na jednolitym rynku UE, które państwa członkowskie zgłosiły na platformie TED. Z analizy Trybunału wynika ponadto, że odsetek przypadków bezpośredniego udzielenia zamówienia jest różny w poszczególnych państwach członkowskich. W 2021 r. odsetek ten wynosił od 3,1% (w Grecji) do 42,3% (na Cyprze), co wskazuje na znaczne różnice w praktykach udzielania zamówień publicznych stosowanych przez instytucje zamawiające w państwach członkowskich. W analizowanym okresie niektóre państwa członkowskie ograniczyły bezpośrednie udzielanie zamówień (np. Niemcy), w niektórych odsetek ten nie zmienił się (np. w Irlandii), natomiast w niektórych znacznie wzrósł (np. na Cyprze). Na potrzeby tabeli wyników uznaje się, że odsetek zamówień udzielonych bez publikacji zaproszenia do"
+        }
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "eca_sr_2023_28_pl:p0023:b0002:1:b2b0c8045f160d941879384a",
+        "chunk": {
+          "block_ids": [
+            "p0023:b0002"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0023:b0002:1:b2b0c8045f160d941879384a",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            23
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.08000183105469,
+                83.9323959350586,
+                489.2916259765625,
+                123.3426513671875
+              ],
+              "block_id": "p0023:b0002",
+              "page_number": 23
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0023:b0002"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "Rys. 6 – Odsetek postępowań, w których złożono tylko jedną ofertę – w podziale na państwa członkowskie (w 2011 i 2021 r.)"
+        }
+      },
+      {
+        "source_id": "S6",
+        "chunk_id": "eca_sr_2023_28_pl:p0021:b0002:1:7b3513e0d31b59541f0b14cc",
+        "chunk": {
+          "block_ids": [
+            "p0021:b0002"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0021:b0002:1:7b3513e0d31b59541f0b14cc",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            21
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.06597900390625,
+                189.29244995117188,
+                482.78271484375,
+                228.8150634765625
+              ],
+              "block_id": "p0021:b0002",
+              "page_number": 21
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0021:b0002"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "Rys. 5 – Odsetek postępowań, w których złożono tylko jedną ofertę, i średnia liczba oferentów (w 2011 i 2021 r.)"
+        }
+      },
+      {
+        "source_id": "S7",
+        "chunk_id": "eca_sr_2023_28_pl:p0036:b0005:1:4a98bceae5d22a992c41445b",
+        "chunk": {
+          "block_ids": [
+            "p0036:b0005"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0036:b0005:1:4a98bceae5d22a992c41445b",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            36
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.07997131347656,
+                525.917724609375,
+                506.1120910644531,
+                619.343994140625
+              ],
+              "block_id": "p0036:b0005",
+              "page_number": 36
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0036:b0005"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "64 Dane wskazują17 jednak na to, że w okresie 2011–2021 w ponad połowie państw członkowskich w UE-27 odsetek zamówień, dla których opublikowano ogłoszenie o zamówieniu, wynosił stale poniżej 5%, co w tabeli wyników uznawane jest za niski poziom. Z odpowiedzi na ankietę wynika ponadto, że respondenci nie są świadomi wagi tej kwestii, jako że 43% z nich nie monitoruje wartości wskaźnika."
+        }
+      },
+      {
+        "source_id": "S8",
+        "chunk_id": "eca_sr_2023_28_pl:p0025:b0003:1:d2be91e152b91553fd66e62d",
+        "chunk": {
+          "block_ids": [
+            "p0025:b0003"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0025:b0003:1:d2be91e152b91553fd66e62d",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            25
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.08000183105469,
+                274.9724426269531,
+                489.2916259765625,
+                314.49505615234375
+              ],
+              "block_id": "p0025:b0003",
+              "page_number": 25
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0025:b0003"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "Rys. 7 – Odsetek postępowań, w których złożono tylko jedną ofertę – w podziale na wybrane sektory (w latach 2011–2021)"
+        }
+      }
+    ],
+    "evidence_selection": {
+      "direct_ids": [
+        "S1:E1",
+        "S3:E1"
+      ],
+      "context_ids": [
+        "S2:E1",
+        "S2:E2",
+        "S2:E3",
+        "S4:E1",
+        "S4:E2",
+        "S4:E3",
+        "S4:E4",
+        "S5:E1",
+        "S6:E1",
+        "S7:E1",
+        "S7:E2",
+        "S8:E1"
+      ]
+    }
+  },
+  "MISS01": {
+    "query": "Jaki dokładnie był odsetek postępowań z jedną ofertą w UE w 2025 roku według tego raportu?",
+    "sources": [
+      {
+        "source_id": "S1",
+        "chunk_id": "eca_sr_2023_28_pl:p0021:b0001:1:976fc70a893c0f96bd050e3a",
+        "chunk": {
+          "block_ids": [
+            "p0021:b0001"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0021:b0001:1:976fc70a893c0f96bd050e3a",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            21
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.08000183105469,
+                82.99773406982422,
+                508.9920349121094,
+                176.4238739013672
+              ],
+              "block_id": "p0021:b0001",
+              "page_number": 21
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0021:b0001"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "36 W latach 2011–2021 odsetek postępowań o udzielenie zamówienia, w których złożono tylko jedną ofertę, wzrósł znacząco na jednolitym rynku UE – z poziomu 23,5% (w 2011 r.) do 41,8% (w 2021 r.). W tym samym okresie niemal dwukrotnie zmalała średnia liczba oferentów uczestniczących w postępowaniu o udzielenie zamówienia – z poziomu 5,7 do 3,2 (rys. 5)."
+        }
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "eca_sr_2023_28_pl:p0022:b0002:1:122c3d7e5705958e2d7e7611",
+        "chunk": {
+          "block_ids": [
+            "p0022:b0002"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0022:b0002:1:122c3d7e5705958e2d7e7611",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            22
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.07999420166016,
+                82.99773406982422,
+                510.3088684082031,
+                279.2637023925781
+              ],
+              "block_id": "p0022:b0002",
+              "page_number": 22
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0022:b0002"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "37 Kontrolerzy zaobserwowali również znaczne różnice między państwami członkowskimi: najsilniejszy trend rosnący wystąpił w przypadku Austrii, Danii, Grecji, Niderlandów i Słowenii. Jedynymi państwami członkowskimi, gdzie odsetek postępowań, w których złożono tylko jedną ofertę, zmalał, są: Chorwacja (po wstąpieniu do UE i wejściu na jednolity rynek), Malta i Słowacja. Z danych wynika także, że ogólny odsetek takich postępowań przyjmuje bardzo różny poziom. Według stanu na koniec 2021 r. udział postępowań, w których złożono tylko jedną ofertę, nie przekraczał 20% wszystkich postępowań w zaledwie trzech państwach członkowskich (w Finlandii, na Malcie i w Szwecji), natomiast na Cyprze, w Polsce i Słowenii wynosił ponad 50%. W tabeli wyników odsetek na poziomie 20% uznawany jest za wysoki (zob. rys. 6)."
+        }
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "eca_sr_2023_28_pl:p0018:b0003:1:b641f6d0f04de7d3a95ddc65",
+        "chunk": {
+          "block_ids": [
+            "p0018:b0003"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0018:b0003:1:b641f6d0f04de7d3a95ddc65",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            18
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.08000183105469,
+                222.67771911621094,
+                510.3121643066406,
+                470.4238586425781
+              ],
+              "block_id": "p0018:b0003",
+              "page_number": 18
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0018:b0003"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "33 W 2021 r. zamówienia udzielone bez zaproszenia do składania ofert stanowiły 15,8% wszystkich postępowań o udzielenie zamówienia na jednolitym rynku UE, które państwa członkowskie zgłosiły na platformie TED. Z analizy Trybunału wynika ponadto, że odsetek przypadków bezpośredniego udzielenia zamówienia jest różny w poszczególnych państwach członkowskich. W 2021 r. odsetek ten wynosił od 3,1% (w Grecji) do 42,3% (na Cyprze), co wskazuje na znaczne różnice w praktykach udzielania zamówień publicznych stosowanych przez instytucje zamawiające w państwach członkowskich. W analizowanym okresie niektóre państwa członkowskie ograniczyły bezpośrednie udzielanie zamówień (np. Niemcy), w niektórych odsetek ten nie zmienił się (np. w Irlandii), natomiast w niektórych znacznie wzrósł (np. na Cyprze). Na potrzeby tabeli wyników uznaje się, że odsetek zamówień udzielonych bez publikacji zaproszenia do"
+        }
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "eca_sr_2023_28_pl:p0055:b0005:1:bded0b156862e97a2d3811ae",
+        "chunk": {
+          "block_ids": [
+            "p0055:b0005"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0055:b0005:1:bded0b156862e97a2d3811ae",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            55
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.08000183105469,
+                388.87774658203125,
+                510.66961669921875,
+                482.3039855957031
+              ],
+              "block_id": "p0055:b0005",
+              "page_number": 55
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0055:b0005"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "110 Niemal 40% zamówień udzielono w postępowaniach, w których uczestniczył tylko jeden oferent. Z analizy danych przeprowadzonej przez Trybunał wynika także, że w latach 2011–2021 w państwach członkowskich UE-27 odsetek takich postępowań wzrósł prawie dwukrotnie, podczas gdy średnia liczba oferentów uczestniczących w postępowaniu zmniejszyła się niemal dwa razy (zob. pkt 35–36)."
+        }
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "eca_sr_2023_28_pl:p0024:b0012:1:f6d8cb7ea98bb9b633a6c72a",
+        "chunk": {
+          "block_ids": [
+            "p0024:b0012"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0024:b0012:1:f6d8cb7ea98bb9b633a6c72a",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            24
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                314.82281494140625,
+                636.2431030273438,
+                430.94989013671875,
+                680.0394287109375
+              ],
+              "block_id": "p0024:b0012",
+              "page_number": 24
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0024:b0012"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "W Walonii i Brukseli odsetek postępowań, w których złożono tylko jedną ofertę, jest dwukrotnie wyższy niż we Flandrii."
+        }
+      },
+      {
+        "source_id": "S6",
+        "chunk_id": "eca_sr_2023_28_pl:p0020:b0005:1:455e9a6810c3a4d87e9c6079",
+        "chunk": {
+          "block_ids": [
+            "p0020:b0005"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0020:b0005:1:455e9a6810c3a4d87e9c6079",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            20
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.06596374511719,
+                555.8923950195312,
+                491.59210205078125,
+                688.7039794921875
+              ],
+              "block_id": "p0020:b0005",
+              "page_number": 20
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0020:b0005"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "W ostatnich 10 latach niemal podwoił się odsetek postępowań o udzielenie zamówienia, w których złożono tylko jedną ofertę 35 Postępowanie, w którym złożono tylko jedną ofertę, polega na tym, że w określonym postępowaniu o udzielenie zamówienia publicznego tylko jedno przedsiębiorstwo wykazuje zainteresowanie zamówieniem i składa ofertę. W takiej sytuacji, wobec braku konkurencji, instytucja zamawiająca albo przyjmuje jedyną złożoną ofertę, albo unieważnia podstępowanie o udzielenie zamówienia."
+        }
+      },
+      {
+        "source_id": "S7",
+        "chunk_id": "eca_sr_2023_28_pl:p0021:b0002:1:7b3513e0d31b59541f0b14cc",
+        "chunk": {
+          "block_ids": [
+            "p0021:b0002"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0021:b0002:1:7b3513e0d31b59541f0b14cc",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            21
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.06597900390625,
+                189.29244995117188,
+                482.78271484375,
+                228.8150634765625
+              ],
+              "block_id": "p0021:b0002",
+              "page_number": 21
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0021:b0002"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "Rys. 5 – Odsetek postępowań, w których złożono tylko jedną ofertę, i średnia liczba oferentów (w 2011 i 2021 r.)"
+        }
+      },
+      {
+        "source_id": "S8",
+        "chunk_id": "eca_sr_2023_28_pl:p0023:b0002:1:b2b0c8045f160d941879384a",
+        "chunk": {
+          "block_ids": [
+            "p0023:b0002"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0023:b0002:1:b2b0c8045f160d941879384a",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            23
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.08000183105469,
+                83.9323959350586,
+                489.2916259765625,
+                123.3426513671875
+              ],
+              "block_id": "p0023:b0002",
+              "page_number": 23
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0023:b0002"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "Rys. 6 – Odsetek postępowań, w których złożono tylko jedną ofertę – w podziale na państwa członkowskie (w 2011 i 2021 r.)"
+        }
+      }
+    ],
+    "evidence_selection": {
+      "direct_ids": [
+        "S4:E1",
+        "S1:E1"
+      ],
+      "context_ids": [
+        "S2:E2",
+        "S2:E3",
+        "S6:E1"
+      ]
+    }
+  },
+  "DEF01": {
+    "query": "Co oznacza postępowanie, w którym złożono tylko jedną ofertę?",
+    "sources": [
+      {
+        "source_id": "S1",
+        "chunk_id": "eca_sr_2023_28_pl:p0067:b0005:1:97e2ded27c0b2b727c4ebe5a",
+        "chunk": {
+          "block_ids": [
+            "p0067:b0005"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0067:b0005:1:97e2ded27c0b2b727c4ebe5a",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            67
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.080078125,
+                222.83982849121094,
+                501.5521545410156,
+                273.3837585449219
+              ],
+              "block_id": "p0067:b0005",
+              "page_number": 67
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0067:b0005"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "— postępowania o udzielenie zamówienia, w których złożono tylko jedną ofertę – czyli odsetek postępowań o udzielenie zamówienia, w których uczestniczył tylko jeden oferent,"
+        }
+      },
+      {
+        "source_id": "S2",
+        "chunk_id": "eca_sr_2023_28_pl:p0020:b0005:1:455e9a6810c3a4d87e9c6079",
+        "chunk": {
+          "block_ids": [
+            "p0020:b0005"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0020:b0005:1:455e9a6810c3a4d87e9c6079",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            20
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.06596374511719,
+                555.8923950195312,
+                491.59210205078125,
+                688.7039794921875
+              ],
+              "block_id": "p0020:b0005",
+              "page_number": 20
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0020:b0005"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "W ostatnich 10 latach niemal podwoił się odsetek postępowań o udzielenie zamówienia, w których złożono tylko jedną ofertę 35 Postępowanie, w którym złożono tylko jedną ofertę, polega na tym, że w określonym postępowaniu o udzielenie zamówienia publicznego tylko jedno przedsiębiorstwo wykazuje zainteresowanie zamówieniem i składa ofertę. W takiej sytuacji, wobec braku konkurencji, instytucja zamawiająca albo przyjmuje jedyną złożoną ofertę, albo unieważnia podstępowanie o udzielenie zamówienia."
+        }
+      },
+      {
+        "source_id": "S3",
+        "chunk_id": "eca_sr_2023_28_pl:p0062:b0012:1:a021e2eeb69bc1bd5c3b7ae5",
+        "chunk": {
+          "block_ids": [
+            "p0062:b0012"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0062:b0012:1:a021e2eeb69bc1bd5c3b7ae5",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            62
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                91.44000244140625,
+                402.2879638671875,
+                206.59201049804688,
+                476.9040222167969
+              ],
+              "block_id": "p0062:b0012",
+              "page_number": 62
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0062:b0012"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "1. Postępowania o udzielenie zamówienia, w których złożono tylko jedną ofertę"
+        }
+      },
+      {
+        "source_id": "S4",
+        "chunk_id": "eca_sr_2023_28_pl:p0012:b0006:1:a2481d15211cf039c9df0405",
+        "chunk": {
+          "block_ids": [
+            "p0012:b0006"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0012:b0006:1:a2481d15211cf039c9df0405",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            12
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.0802001953125,
+                521.760009765625,
+                512.2298583984375,
+                572.18408203125
+              ],
+              "block_id": "p0012:b0006",
+              "page_number": 12
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0012:b0006"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "o postępowania, w których złożono tylko jedną ofertę. Wskaźnik ten mierzy odsetek zamówień udzielonych w wyniku postępowania o udzielenie zamówienia, w którym uczestniczył tylko jeden oferent;"
+        }
+      },
+      {
+        "source_id": "S5",
+        "chunk_id": "eca_sr_2023_28_pl:p0062:b0013:1:34a0e06038e9fbd6e4a69e5b",
+        "chunk": {
+          "block_ids": [
+            "p0062:b0013"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0062:b0013:1:34a0e06038e9fbd6e4a69e5b",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            62
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                218.63999938964844,
+                424.2480163574219,
+                499.1521301269531,
+                454.94403076171875
+              ],
+              "block_id": "p0062:b0013",
+              "page_number": 62
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0062:b0013"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "Odsetek zamówień udzielonych w wyniku postępowania, w którym ofertę uczestniczył tylko jeden oferent."
+        }
+      },
+      {
+        "source_id": "S6",
+        "chunk_id": "eca_sr_2023_28_pl:p0067:b0010:1:7c733c265c7d54ad26e8bdc1",
+        "chunk": {
+          "block_ids": [
+            "p0067:b0010"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0067:b0010:1:7c733c265c7d54ad26e8bdc1",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            67
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.080078125,
+                488.8077392578125,
+                492.1921081542969,
+                522.0238037109375
+              ],
+              "block_id": "p0067:b0010",
+              "page_number": 67
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0067:b0010"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "Z powyższych wskaźników tylko wskaźnik dotyczący postępowań o udzielenie zamówienia, w których złożono tylko jedną ofertę, jest dostępny w tabeli wyników."
+        }
+      },
+      {
+        "source_id": "S7",
+        "chunk_id": "eca_sr_2023_28_pl:p0043:b0004:1:19e11eef6f81203563b99053",
+        "chunk": {
+          "block_ids": [
+            "p0043:b0004"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0043:b0004:1:19e11eef6f81203563b99053",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            43
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.07998657226562,
+                296.6396789550781,
+                508.9839172363281,
+                432.8636779785156
+              ],
+              "block_id": "p0043:b0004",
+              "page_number": 43
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0043:b0004"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "o postępowania o udzielenie zamówienia, w których złożono tylko jedną ofertę – informacje, które pozwoliłyby na stworzenie uzupełniających wskaźników zapewniających dodatkowe informacje na temat poziomu konkurencji, są dostępne, ale nie są one wykorzystywane. Przydatne byłyby takie wskaźniki jak: średnia liczba oferentów w przeliczeniu na część zamówienia i średnia liczba części, na które dzielone są zamówienia. Wskaźniki te dałyby informacje na temat tego, jakim zainteresowaniem cieszą się poszczególne części zamówienia, oraz na temat rozmiaru proponowanych zamówień, ich zakresu i złożoności;"
+        }
+      },
+      {
+        "source_id": "S8",
+        "chunk_id": "eca_sr_2023_28_pl:p0068:b0009:1:6fb565a3c0ffe5812a6be8f6",
+        "chunk": {
+          "block_ids": [
+            "p0068:b0009"
+          ],
+          "chunk_id": "eca_sr_2023_28_pl:p0068:b0009:1:6fb565a3c0ffe5812a6be8f6",
+          "chunk_type": "text",
+          "document_id": "eca_sr_2023_28_pl",
+          "language": "pl",
+          "page_numbers": [
+            68
+          ],
+          "provenance": [
+            {
+              "bbox": [
+                85.0799560546875,
+                493.7997131347656,
+                511.632080078125,
+                544.7877197265625
+              ],
+              "block_id": "p0068:b0009",
+              "page_number": 68
+            }
+          ],
+          "quality": {
+            "content_status": "native_pdf_text",
+            "human_verified": false,
+            "layout_semantics_verified": false,
+            "page_status": "pass",
+            "validation_basis": "native_text_technical_checks"
+          },
+          "record_ids": [
+            "eca_sr_2023_28_pl:p0068:b0009"
+          ],
+          "schema_name": "home-rag-chunk",
+          "schema_version": 1,
+          "section_path": [],
+          "source_id": "eca_sr_2023_28_pl",
+          "source_sha256": "8f6b4de676d1115f973ead3f18f4b2eb97d7eeee71e0e1d6f0238a0362f8d6c5",
+          "text": "— czy istniała korelacja między poziomem wskaźnika dotyczącego postępowań, w których złożono tylko jedną ofertę, a wskaźnikami charakteryzującymi praktyki udzielania zamówień (zakładka „warianty strategiczne”)."
+        }
+      }
+    ],
+    "evidence_selection": {
+      "direct_ids": [
+        "S1:E1",
+        "S2:E1"
+      ],
+      "context_ids": [
+        "S2:E2",
+        "S3:E1",
+        "S4:E1",
+        "S5:E1",
+        "S6:E1",
+        "S7:E1",
+        "S8:E1"
+      ]
+    }
+  }
+}

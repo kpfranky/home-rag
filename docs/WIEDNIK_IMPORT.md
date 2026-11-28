@@ -99,6 +99,13 @@ lokalizację. PDF, pośrednie dane przygotowania, indeks, baseline i E5 są
 oddzielnymi pozycjami manifestu. Żadna z nich nie uzyskuje zgody na
 publikację przez sam wpis do manifestu.
 
+Do każdego pakietu lub repozytorium zawierającego fixture’y ETO lub
+zestaw regresyjny ETO dołącz [atrybucję i dokumentację pochodzenia](ETO_ATTRIBUTION.md).
+Zachowaj oznaczenie praw autorskich, odnośniki do źródła i licencji
+oraz opis przekształceń również przy osobnej dystrybucji fixture’ów
+lub zestawu regresyjnego. Zestaw opracowano na podstawie pkt 35–37
+raportu ETO (s. 20–22 PDF), dodając pytania, parafrazy i wzorce testowe.
+
 Odziedziczone moduły porównawcze, ewaluatory, lokalne CLI i generatory
 materiałów wizualnych są częścią domknięcia importów. Wspierana ścieżka
 nie uruchamia ich poleceń. Tryb `docker run`, resident retriever, lokalne
@@ -106,6 +113,17 @@ CLI Ollamy i uruchamianie eksperymentów pozostają poza zakresem wsparcia.
 Późniejsze ograniczenie tych importów wymaga zmiany i testów w `home-rag`.
 
 ## Weryfikacja bez API po zatwierdzeniu importu
+
+Testy `test_wiednik_openai.py` i `test_wiednik_openai_live.py` wymagają
+lokalnego artefaktu `eto_regression_suite`. Po osobnym zatwierdzeniu
+dostarcz plik do
+`runtime/wiednik/config/evaluation/wiednik_pl_eca_2023_28_v1.json`.
+Pobierz bajty bloba ze źródła i commita wskazanych w manifeście.
+Zweryfikuj SHA256 przed zapisem i po nim. Zapisz commit, obie ścieżki
+i hash w osobnym potwierdzeniu dostawy
+(`imports/wiednik-pl.eto-regression-suite.receipt.json`). Zachowaj
+atrybucję ETO. Testy same tworzą roboczy baseline, indeks i audyty
+w katalogach tymczasowych.
 
 1. W odizolowanej kopii publicznego repo sprawdź import modułów i ścieżki
    podprocesów bez sąsiedniego checkoutu i dodatkowego `PYTHONPATH`.

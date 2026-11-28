@@ -1,0 +1,70 @@
+{
+  "AVG01": {
+    "query": "Jak zmieniła się średnia liczba oferentów w postępowaniu w UE między 2011 a 2021 rokiem?",
+    "sources": [
+      {
+        "source_id": "S2",
+        "chunk": {
+          "chunk_type": "text",
+          "text": "w 2011 r.: średnia liczba oferentów w postępowaniu: 5,7 23,5%",
+          "page_numbers": [
+            21
+          ],
+          "quality": {
+            "content_status": "native_pdf_text"
+          }
+        }
+      },
+      {
+        "source_id": "S3",
+        "chunk": {
+          "chunk_type": "text",
+          "text": "36 W latach 2011–2021 odsetek postępowań o udzielenie zamówienia, w których złożono tylko jedną ofertę, wzrósł znacząco na jednolitym rynku UE – z poziomu 23,5% (w 2011 r.) do 41,8% (w 2021 r.). W tym samym okresie niemal dwukrotnie zmalała średnia liczba oferentów uczestniczących w postępowaniu o udzielenie zamówienia – z poziomu 5,7 do 3,2 (rys. 5).",
+          "page_numbers": [
+            21
+          ],
+          "quality": {
+            "content_status": "native_pdf_text"
+          }
+        }
+      }
+    ],
+    "evidence_selection": {
+      "direct_ids": [
+        "S3:E2",
+        "S2:E1"
+      ],
+      "context_ids": [
+        "S3:E1"
+      ]
+    },
+    "fixture_origin": "Text and original selected IDs provided in terminal diagnostic; minimal source metadata reconstructed for unit tests"
+  },
+  "GEO01": {
+    "query": "W których trzech państwach udział postępowań z jedną ofertą nie przekraczał 20% na koniec 2021 roku?",
+    "sources": [
+      {
+        "source_id": "S1",
+        "chunk": {
+          "chunk_type": "text",
+          "text": "37 Kontrolerzy zaobserwowali również znaczne różnice między państwami członkowskimi: najsilniejszy trend rosnący wystąpił w przypadku Austrii, Danii, Grecji, Niderlandów i Słowenii. Jedynymi państwami członkowskimi, gdzie odsetek postępowań, w których złożono tylko jedną ofertę, zmalał, są: Chorwacja (po wstąpieniu do UE i wejściu na jednolity rynek), Malta i Słowacja. Z danych wynika także, że ogólny odsetek takich postępowań przyjmuje bardzo różny poziom. Według stanu na koniec 2021 r. udział postępowań, w których złożono tylko jedną ofertę, nie przekraczał 20% wszystkich postępowań w zaledwie trzech państwach członkowskich (w Finlandii, na Malcie i w Szwecji), natomiast na Cyprze, w Polsce i Słowenii wynosił ponad 50%. W tabeli wyników odsetek na poziomie 20% uznawany jest za wysoki (zob. rys. 6).",
+          "page_numbers": [
+            22
+          ],
+          "quality": {
+            "content_status": "native_pdf_text"
+          }
+        }
+      }
+    ],
+    "evidence_selection": {
+      "direct_ids": [
+        "S1:E3"
+      ],
+      "context_ids": [
+        "S1:E2"
+      ]
+    },
+    "fixture_origin": "Text and original selected IDs provided in terminal diagnostic; minimal source metadata reconstructed for unit tests"
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiednik — demo PL</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f5f7f8;color:#172b36;margin:0}
+main{max-width:850px;margin:40px auto;padding:24px}h1{font-size:36px;margin-bottom:8px}
+.lead{line-height:1.6;color:#425766}textarea{box-sizing:border-box;width:100%;padding:14px;font:inherit;border:1px solid #aebfc8;border-radius:8px;min-height:100px}
+button{font:inherit;cursor:pointer;border:1px solid #9bb1bd;border-radius:7px;padding:10px 14px;margin:6px 6px 6px 0;background:white;color:#173747}
+button[type=submit]{background:#173747;color:white}button:disabled{opacity:.6;cursor:wait}
+#answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;background:white;padding:24px;border-radius:10px;border:1px solid #dbe3e8}
+#status{min-height:25px;color:#425766}footer{font-size:14px;line-height:1.6;color:#526572;margin-top:24px}
+</style>
+<main>
+<h1>Wiednik</h1>
+<p class="lead">Zapytaj o raport Europejskiego Trybunału Obrachunkowego 28/2023 „Zamówienia publiczne w UE”. Odpowiedź zawiera cytaty i numery stron polskiego PDF-u.</p>
+<div id="examples">
+<button type="button">Jak zmienił się udział postępowań z jedną ofertą między 2011 a 2021 rokiem?</button>
+<button type="button">W których trzech państwach udział postępowań z jedną ofertą nie przekraczał 20% na koniec 2021 roku?</button>
+<button type="button">Jaki dokładnie był odsetek postępowań z jedną ofertą w UE w 2025 roku według tego raportu?</button>
+</div>
+<form id="form"><label for="question">Twoje pytanie</label>
+<textarea id="question" maxlength="2000" required placeholder="Wpisz pytanie o raport…"></textarea>
+<button type="submit" id="submit">Zapytaj Wiednika</button></form>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="answer" aria-live="polite" hidden></section>
+<footer>Demo obejmuje jeden raport. Gdy źródła nie uzasadniają odpowiedzi, Wiednik informuje o braku podstaw. Pytanie i wybrane fragmenty raportu są przesyłane do OpenAI; nie wpisuj danych poufnych ani osobowych.</footer>
+</main>
+<script nonce="{{NONCE}}">
+const form=document.getElementById('form'),question=document.getElementById('question'),button=document.getElementById('submit'),status=document.getElementById('status'),answer=document.getElementById('answer');
+document.querySelectorAll('#examples button').forEach(b=>b.addEventListener('click',()=>{question.value=b.textContent;question.focus()}));
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(!question.value.trim()||button.disabled)return;
+ button.disabled=true;answer.hidden=true;answer.textContent='';status.textContent='Sprawdzam raport i źródła…';
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),65000);
+ try{
+  const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:question.value.trim()}),signal:controller.signal});
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.message||'Nie udało się uzyskać odpowiedzi. Spróbuj ponownie później.');
+  answer.textContent=data.rendered_answer;answer.hidden=false;status.textContent=`Odpowiedź gotowa w ${data.elapsed_seconds.toFixed(1)} s.`;
+ }catch(error){status.textContent=error.name==='AbortError'?'Przekroczono czas oczekiwania. Spróbuj ponownie później.':error.message}
+ finally{clearTimeout(timer);button.disabled=false}
+});
+</script>
+</html>

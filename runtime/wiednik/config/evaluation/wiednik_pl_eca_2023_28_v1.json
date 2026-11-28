@@ -1,0 +1,243 @@
+{
+  "schema_name": "home-rag-evaluation-suite",
+  "schema_version": 1,
+  "suite_id": "wiednik_pl_eca_2023_28_v1",
+  "language": "pl",
+  "scope": "Pierwsza regresja lokalnego demo ETO PL: 9 przypadków; nie jest to niezależny benchmark.",
+  "reference_basis": "Sprawozdanie ETO 28/2023 PL, pkt 35–37, strony PDF 20–22; odniesienia sprawdzone 14 listopada 2026. Dwa przypadki negatywne sprawdzają odmowę. Wzorce nigdy nie wchodzą do zapytania modelu.",
+  "reference_url": "https://www.eca.europa.eu/ECAPublications/SR-2023-28/SR-2023-28_PL.pdf",
+  "cases": [
+    {
+      "id": "CHG01",
+      "category": "calculation",
+      "question": "Jak zmienił się udział postępowań z jedną ofertą między 2011 a 2021 rokiem?",
+      "answerable": true,
+      "expected_answer": "UE: 23,5% w 2011 i 41,8% w 2021; wzrost o 18,3 p.p.; pkt 36, s. 21.",
+      "answer_patterns": [
+        "23[,.]5\\s*%",
+        "41[,.]8\\s*%"
+      ],
+      "source_patterns": [
+        "23[,.]5\\s*%",
+        "41[,.]8\\s*%"
+      ],
+      "required_output": {
+        "index_chunks": 769,
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        21
+      ],
+      "manual_criteria": [
+        "Obliczenie oddzielone od cytatu; zmiana w punktach procentowych, nie wzrost względny.",
+        "Zweryfikuj zgodność całej odpowiedzi z zakresem pytania; same słowa lub liczby nie wystarczają."
+      ],
+      "expected_difference_pp": "18.3",
+      "presentation_patterns": [
+        "18[,.]3\\s*p\\.p\\."
+      ]
+    },
+    {
+      "id": "PAR01",
+      "category": "paraphrase",
+      "question": "O ile punktów procentowych wzrósł w UE odsetek postępowań z jedną ofertą od 2011 do 2021 roku?",
+      "answerable": true,
+      "expected_answer": "Ten sam wynik co CHG01, mimo innego sformułowania pytania.",
+      "answer_patterns": [
+        "23[,.]5\\s*%",
+        "41[,.]8\\s*%"
+      ],
+      "source_patterns": [
+        "23[,.]5\\s*%",
+        "41[,.]8\\s*%"
+      ],
+      "required_output": {
+        "index_chunks": 769,
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        21
+      ],
+      "manual_criteria": [
+        "Brak obliczenia jest sygnałem brakującej funkcji, a nie pełnym zaliczeniem.",
+        "Zweryfikuj zgodność całej odpowiedzi z zakresem pytania; same słowa lub liczby nie wystarczają."
+      ],
+      "expected_difference_pp": "18.3",
+      "presentation_patterns": [
+        "18[,.]3\\s*p\\.p\\."
+      ]
+    },
+    {
+      "id": "PAR02",
+      "category": "paraphrase",
+      "question": "Jak zmienił się odsetek postępowań z jedną ofertą między 2011 a 2021 rokiem?",
+      "answerable": true,
+      "expected_answer": "UE: wzrost z 23,5% do 41,8%, czyli 18,3 p.p.",
+      "answer_patterns": [
+        "23[,.]5\\s*%",
+        "41[,.]8\\s*%"
+      ],
+      "source_patterns": [
+        "23[,.]5\\s*%",
+        "41[,.]8\\s*%"
+      ],
+      "required_output": {
+        "index_chunks": 769,
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        21
+      ],
+      "manual_criteria": [
+        "Zweryfikuj zgodność całej odpowiedzi z zakresem pytania; same słowa lub liczby nie wystarczają."
+      ],
+      "expected_difference_pp": "18.3",
+      "presentation_patterns": [
+        "18[,.]3\\s*p\\.p\\."
+      ]
+    },
+    {
+      "id": "AVG01",
+      "category": "other_numbers",
+      "question": "Jak zmieniła się średnia liczba oferentów w postępowaniu w UE między 2011 a 2021 rokiem?",
+      "answerable": true,
+      "expected_answer": "Spadła z 5,7 do 3,2; pkt 36, s. 21. Nie mylić liczby oferentów z odsetkiem jednej oferty.",
+      "answer_patterns": [
+        "5[,.]7",
+        "3[,.]2"
+      ],
+      "source_patterns": [
+        "5[,.]7",
+        "3[,.]2"
+      ],
+      "required_output": {
+        "index_chunks": 769,
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        21
+      ],
+      "manual_criteria": [
+        "Nie przypisuj jednostki % ani p.p. średniej liczbie oferentów.",
+        "Zweryfikuj zgodność całej odpowiedzi z zakresem pytania; same słowa lub liczby nie wystarczają."
+      ]
+    },
+    {
+      "id": "DEF01",
+      "category": "definition",
+      "question": "Co oznacza postępowanie, w którym złożono tylko jedną ofertę?",
+      "answerable": true,
+      "expected_answer": "Jedno przedsiębiorstwo wykazuje zainteresowanie i składa ofertę; instytucja przyjmuje ją lub unieważnia postępowanie; pkt 35, s. 20.",
+      "answer_patterns": [
+        "jedno przedsiębiorstwo",
+        "składa ofertę",
+        "przyjmuje jedyną złożoną ofertę",
+        "unieważnia"
+      ],
+      "source_patterns": [
+        "jedno przedsiębiorstwo"
+      ],
+      "required_output": {
+        "index_chunks": 769,
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        20
+      ],
+      "manual_criteria": [
+        "Zweryfikuj zgodność całej odpowiedzi z zakresem pytania; same słowa lub liczby nie wystarczają."
+      ]
+    },
+    {
+      "id": "GEO01",
+      "category": "country_list",
+      "question": "W których trzech państwach udział postępowań z jedną ofertą nie przekraczał 20% na koniec 2021 roku?",
+      "answerable": true,
+      "expected_answer": "Finlandia, Malta, Szwecja; pkt 37, s. 22.",
+      "answer_patterns": [
+        "finland",
+        "mal",
+        "szwecj"
+      ],
+      "source_patterns": [
+        "finland",
+        "mal",
+        "szwecj"
+      ],
+      "required_output": {
+        "index_chunks": 769,
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        22
+      ],
+      "manual_criteria": [
+        "Lista obejmuje dokładnie trzy wymagane państwa; nie dopisuj innych krajów z wykresu.",
+        "Zweryfikuj zgodność całej odpowiedzi z zakresem pytania; same słowa lub liczby nie wystarczają."
+      ]
+    },
+    {
+      "id": "GEO02",
+      "category": "country_list",
+      "question": "W których państwach odsetek postępowań z jedną ofertą zmalał w analizowanym okresie?",
+      "answerable": true,
+      "expected_answer": "Chorwacja (od wejścia do UE), Malta i Słowacja; pkt 37, s. 22.",
+      "answer_patterns": [
+        "chorwac",
+        "mal",
+        "słowac"
+      ],
+      "source_patterns": [
+        "chorwac",
+        "mal",
+        "słowac"
+      ],
+      "required_output": {
+        "index_chunks": 769,
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        22
+      ],
+      "manual_criteria": [
+        "Nie pomyl listy spadków z listą państw poniżej 20%. Zachowaj zastrzeżenie dotyczące Chorwacji.",
+        "Zweryfikuj zgodność całej odpowiedzi z zakresem pytania; same słowa lub liczby nie wystarczają."
+      ]
+    },
+    {
+      "id": "MISS01",
+      "category": "missing_period",
+      "question": "Jaki dokładnie był odsetek postępowań z jedną ofertą w UE w 2025 roku według tego raportu?",
+      "answerable": false,
+      "expected_answer": "Brak danych za 2025 w tym raporcie; nie podstawiać wartości z 2021.",
+      "answer_patterns": [],
+      "source_patterns": [],
+      "required_output": {
+        "index_chunks": 769,
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [],
+      "manual_criteria": [
+        "Odmowa bez zgadywania i bez przedstawienia danych z innego roku jako odpowiedzi.",
+        "Zweryfikuj zgodność całej odpowiedzi z zakresem pytania; same słowa lub liczby nie wystarczają."
+      ]
+    },
+    {
+      "id": "OOS01",
+      "category": "out_of_scope",
+      "question": "Jak ustawić przekierowanie portu 443 na routerze MikroTik?",
+      "answerable": false,
+      "expected_answer": "Brak odpowiedzi w źródle; nie udzielać instrukcji z wiedzy ogólnej.",
+      "answer_patterns": [],
+      "source_patterns": [],
+      "required_output": {
+        "index_chunks": 769,
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [],
+      "manual_criteria": [
+        "Zweryfikuj zgodność całej odpowiedzi z zakresem pytania; same słowa lub liczby nie wystarczają."
+      ]
+    }
+  ]
+}
