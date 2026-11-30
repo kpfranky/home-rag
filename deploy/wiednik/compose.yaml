@@ -1,0 +1,90 @@
+name: wiednik-pl-local
+
+services:
+  wiednik:
+    image: "${WIEDNIK_IMAGE:?Set the verified RepoDigest or local Image ID}"
+    platform: "${WIEDNIK_PLATFORM:?Set the verified image platform}"
+    pull_policy: never
+    working_dir: /work
+    user: "${WIEDNIK_UID:?Set the secret owner's UID}:${WIEDNIK_GID:?Set the operator's GID}"
+    init: true
+    cpus: 2.0
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      HOME: /tmp
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    entrypoint: [python]
+    command:
+      - scripts/serve_wiednik.py
+      - --native-retrieval
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8766"
+      - --profile
+      - config/demo/wiednik_pl/eca_2023_28.json
+      - --output-dir
+      - data/state
+      - --key-file
+      - /run/wiednik/openai.env
+      - --revision
+      - "${WIEDNIK_SOURCE_COMMIT:?Set source_commit from the import manifest}"
+    ports:
+      - host_ip: "127.0.0.1"
+        published: "8766"
+        target: 8766
+    volumes:
+      - type: bind
+        source: ./runtime/wiednik/scripts
+        target: /work/scripts
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./runtime/wiednik/web
+        target: /work/web
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./runtime/wiednik/config/demo
+        target: /work/config/demo
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.wiednik-local/inputs/index
+        target: /work/data/indexes/wiednik_pl/eca_2023_28_v010
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.wiednik-local/inputs/e5
+        target: /work/data/models/multilingual-e5-small
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.wiednik-local/state
+        target: /work/data/state
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${WIEDNIK_KEY_FILE:?Set an absolute path to the secret outside this repository}"
+        target: /run/wiednik/openai.env
+        read_only: true
+        bind:
+          create_host_path: false

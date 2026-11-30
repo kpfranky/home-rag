@@ -542,16 +542,27 @@
       "dimension": 384,
       "required_for_http": true,
       "distribution": "pending",
-      "pending_reason": "Wymagana zgoda na dystrybucję indeksu zawierającego tekst raportu."
+      "source_repository": "home-rag",
+      "local_source_path": "data/indexes/wiednik_pl/eca_2023_28_v010/embeddings.jsonl",
+      "delivery_path": ".wiednik-local/inputs/index/embeddings.jsonl",
+      "size_bytes": 7602274,
+      "attribution": "docs/ETO_ATTRIBUTION.md",
+      "pending_reason": "Wymagana osobna ocena i zgoda na dostawę pełnego tekstowego indeksu ETO. Indeks obejmuje 78 stron, w tym nazwiska na s. 61 i 76."
     },
     {
       "id": "eto_embedding_report",
       "target": "runtime/wiednik/data/indexes/wiednik_pl/eca_2023_28_v010/embedding_report.json",
       "role": "runtime-read-only",
-      "sha256": null,
+      "sha256": "cbbd6f204347edff636be3d16445d27ecf7cb70f03e4cc5d83693185c89bb994",
       "required_for_http": true,
       "distribution": "pending",
-      "pending_reason": "SHA256 egzemplarza raportu i zgoda na dystrybucję wymagają ustalenia."
+      "source_repository": "home-rag",
+      "local_source_path": "data/indexes/wiednik_pl/eca_2023_28_v010/embedding_report.json",
+      "delivery_path": ".wiednik-local/inputs/index/embedding_report.json",
+      "size_bytes": 91778,
+      "input_sha256": "c024894b7c7207aadf43236d9479013fb62e929d63bfb0b7c0196fa30398b422",
+      "attribution": "docs/ETO_ATTRIBUTION.md",
+      "pending_reason": "Wymagana zgoda na dostawę raportu jako pary z konkretnym indeksem."
     },
     {
       "id": "eto_baseline",
@@ -582,11 +593,25 @@
       "model_id": "intfloat/multilingual-e5-small",
       "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
       "manifest_path": "model_manifest.json",
-      "manifest_sha256": null,
-      "snapshot_sha256": null,
+      "manifest_sha256": "c144276660b425e356e9e2eadc2a9c929f989a53c087bb21127f11fe63fb704a",
+      "snapshot_sha256": "d24c9c24080f70bf16f7730d22e2fadd14db27fcd5beacd2106c94240955e07d",
       "required_for_http": true,
       "distribution": "pending",
-      "pending_reason": "Ustalenie dostawy i hashy manifestu oraz plików snapshotu."
+      "source_repository": "home-rag",
+      "local_source_path": "data/models/multilingual-e5-small",
+      "delivery_path": ".wiednik-local/inputs/e5/",
+      "manifest_size_bytes": 276,
+      "snapshot_hash_basis": "SHA256 kompaktowego JSON UTF-8 posortowanej listy [ścieżka POSIX względem snapshotu, bajty, SHA256 zawartości], bez końcowego LF",
+      "snapshot_files": 10,
+      "snapshot_content_size_bytes": 963476939,
+      "license": "MIT",
+      "license_source": "https://huggingface.co/intfloat/multilingual-e5-small/raw/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md",
+      "upstream_notice_source": "https://raw.githubusercontent.com/microsoft/unilm/master/LICENSE",
+      "required_license_notices": [
+        "Przypięta karta modelu lub odnośnik z identyfikatorem i rewizją.",
+        "Pełny tekst MIT oraz właściwe oznaczenia praw autorskich zachowane z materiałów źródłowych."
+      ],
+      "pending_reason": "Wymagana zgoda na dostawę oraz dołączenie licencji i oznaczeń praw autorskich."
     },
     {
       "id": "cpu_embedding_image",
@@ -596,10 +621,23 @@
       "recipe_sha256": "aae4c7deb5f72cc03363a53614533a769706d114088d771783b4a7d855968118",
       "reference_tag": "home-rag-embedding:0.1.0",
       "digest": null,
-      "platform": null,
+      "platform": "linux/amd64",
       "required_for_http": true,
       "distribution": "pending",
-      "pending_reason": "Ustalenie zweryfikowanego digestu obrazu, platformy i sposobu dostawy."
+      "local_image_id": "sha256:c3fae3d1ad9b0b9471d1d136dc72a4a4dd299b1a82b587e9c3a0ba2c1ed923a4",
+      "repo_digests": [],
+      "inspect_size_bytes": 1397657068,
+      "python_version_from_history": "3.11.17",
+      "packages": {
+        "torch": "2.9.1+cpu",
+        "sentence-transformers": "5.2.0",
+        "transformers": "4.57.6",
+        "huggingface-hub": "0.36.2",
+        "numpy": "2.4.6"
+      },
+      "delivery_archive_sha256": null,
+      "delivery_archive_size_bytes": null,
+      "pending_reason": "Wymagana zgoda na użycie sprawdzonego lokalnego Image ID. Przy dostawie archiwum ustalić jego SHA256, rozmiar i dołączyć właściwe noty licencyjne."
     }
   ]
 }

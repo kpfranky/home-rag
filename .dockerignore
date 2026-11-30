@@ -6,3 +6,4 @@ data
 logs
 tmp
 .DS_Store
+.wiednik-local

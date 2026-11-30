@@ -128,9 +128,9 @@ The developer also confirmed the three synthetic examples, source expansion and 
 - OCR can affect text and printed-page labels. PDF-page references remain separately visible.
 - The UI does not upload/index documents, open original PDF scans, provide persistent history across server restarts, or serve multiple concurrent users.
 
-## Planned — Wiednik PL hybrid demo
+## Wiednik PL — local hybrid demo
 
-The planned public-document demo uses the Polish European Court of Auditors report 28/2023, subject to corpus approval for this release. The implementation is in the development repository. Its HTTP mode runs retrieval locally and sends the question and selected excerpts to OpenAI for evidence selection. The public runtime import, corpus, and deployment configuration are pending.
+The imported Wiednik PL runtime uses the Polish European Court of Auditors report 28/2023. Its HTTP mode runs retrieval locally and sends the question and selected excerpts to OpenAI for evidence selection. [Local setup](docs/WIEDNIK_LOCAL.md) uses this checkout with separately provisioned artifacts. Public deployment and delivery of the remaining artifacts are pending.
 
 ## Documentation
 

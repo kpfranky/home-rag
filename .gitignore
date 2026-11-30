@@ -45,3 +45,6 @@ data/docling/*
 /data/runs/
 
 /CodziennaPracaReadMe.txt
+
+# Local Wiednik inputs and state
+/.wiednik-local/
