@@ -1,0 +1,48 @@
+# Use after compose.yaml with --project-directory set to the extracted release.
+name: wiednik-pl-vps-7d9df769
+
+services:
+  wiednik:
+    cpus: 1.0
+    restart: unless-stopped
+    command:
+      - scripts/serve_wiednik.py
+      - --native-retrieval
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8766"
+      - --origin
+      - "http://127.0.0.1:8767"
+      - --origin
+      - "https://wiednik-demo.57element.com"
+      - --profile
+      - config/demo/wiednik_pl/eca_2023_28.json
+      - --output-dir
+      - data/state
+      - --key-file
+      - /run/wiednik/openai.env
+      - --revision
+      - "${WIEDNIK_SOURCE_COMMIT:?Set the pinned runtime source commit}"
+    ports: !override
+      - host_ip: "127.0.0.1"
+        published: "8767"
+        target: 8766
+    volumes:
+      - type: bind
+        source: "${WIEDNIK_VPS_INDEX_DIR:?Set the absolute index directory}"
+        target: /work/data/indexes/wiednik_pl/eca_2023_28_v010
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${WIEDNIK_VPS_E5_DIR:?Set the absolute E5 cache directory}"
+        target: /work/data/models/multilingual-e5-small
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../state
+        target: /work/data/state
+        bind:
+          create_host_path: false
