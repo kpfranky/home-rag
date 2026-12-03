@@ -47,3 +47,43 @@ w rys. 5 na s. 21 PDF. **5,7** oznacza średnią liczbę oferentów,
 a **23,5%** odsetek postępowań z jedną ofertą. Ten sam podział
 potwierdza pkt 36 nad rysunkiem. Podpis rys. 5 przypisuje dane portalowi
 zamówień publicznych opracowanemu przez ETO, zakładka „Competition indicators”.
+
+
+## Wydanie EN — pochodzenie i zakres oczekujący na zatwierdzenie
+
+European Court of Auditors, *Special report 28/2023: Public procurement
+in the EU — Less competition for contracts awarded for works, goods and
+services in the 10 years up to 2021*. © European Union, 2023.
+[Oficjalny angielski PDF](https://www.eca.europa.eu/ECAPublications/SR-2023-28/SR-2023-28_EN.pdf).
+SHA256 lokalnego PDF-u:
+`620c6d6798c08f27dbf2d36f5c8bc24f593dc0fc1391be23dd79bcf5db671e00`.
+
+Nota na s. 68 PDF wskazuje
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) oraz odrębne
+zasady dla materiałów osób trzecich. Zestaw regresyjny EN zawiera
+opracowane pytania, wzorce i krótkie kotwice tekstowe z pkt 35–37
+na fizycznych stronach PDF 18–19. Poprawiona fikstura testu dwujęzycznego
+zawiera następujące fragmenty:
+
+| Dane testu | Pochodzenie |
+| --- | --- |
+| DEF01 | Nagłówek sekcji i pkt 35, s. 18 PDF. |
+| CHG01, AVG01 | Pkt 36, s. 18 PDF. Odesłanie do rys. 5 jest częścią tekstu. |
+| GEO01, GEO02 | Początek pkt 37, s. 19 PDF. |
+| MISS01 | Fraza terminu realizacji z s. 49 PDF, powtórzona na s. 50–51. Test sprawdza, że termin nie jest obserwacją odsetka za 2025 r. |
+
+Syntetyczne zdanie towarzyszące definicji ma osobny identyfikator źródła
+i nie ma przypisanej strony ETO. Test ma je odrzucić przed wyborem dowodów.
+Zakres obejmuje tekst, bez ilustracji i materiałów osób trzecich.
+Indeks powstał z warstwy tekstowej PDF po ekstrakcji, normalizacji odstępów,
+podziale bloków i dodaniu metadanych. [Manifest](../imports/wiednik-pl.json)
+przypina SHA256 poprawionego testu
+`d68bf83dcc3ade459acfc05c2cab59ba4737f4407faed65091846b6ea2510de7`
+z rewizji `7aa772b8275117cc34b37e6ca9a32f013df34eb3`. Dystrybucję tego
+testu zatwierdzono dla wskazanej rewizji i SHA256.
+
+Zgody PL nie obejmują wersji EN. Przed osobną publikacją lub dostawą
+sprawdź prawa do użytych fragmentów i materiałów osób trzecich, uzyskaj
+odrębną zgodę i dołącz atrybucję wraz z opisem przekształceń. Dotyczy to
+również rozpowszechniania samego testu, zestawu regresyjnego lub indeksu.
+ETO nie firmuje projektu.

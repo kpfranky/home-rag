@@ -2,45 +2,251 @@
 <html lang="pl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wiednik — demo PL</title>
+<title>Wiednik — demo zamówień publicznych</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#f5f7f8;color:#172b36;margin:0}
 main{max-width:850px;margin:40px auto;padding:24px}h1{font-size:36px;margin-bottom:8px}
-.lead{line-height:1.6;color:#425766}textarea{box-sizing:border-box;width:100%;padding:14px;font:inherit;border:1px solid #aebfc8;border-radius:8px;min-height:100px}
+.lead{line-height:1.6;color:#425766}.choices{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0}
+.choices label{display:grid;gap:4px}.choices select{font:inherit;padding:5px}
+textarea{box-sizing:border-box;width:100%;padding:14px;font:inherit;border:1px solid #aebfc8;border-radius:8px;min-height:100px}
 button{font:inherit;cursor:pointer;border:1px solid #9bb1bd;border-radius:7px;padding:10px 14px;margin:6px 6px 6px 0;background:white;color:#173747}
 button[type=submit]{background:#173747;color:white}button:disabled{opacity:.6;cursor:wait}
 #answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;background:white;padding:24px;border-radius:10px;border:1px solid #dbe3e8}
-#status{min-height:25px;color:#425766}footer{font-size:14px;line-height:1.6;color:#526572;margin-top:24px}
+#status{min-height:25px;color:#425766}#sources{margin-top:16px}blockquote{margin:8px 0 16px 16px}
+footer{font-size:14px;line-height:1.6;color:#526572;margin-top:24px}
 </style>
 <main>
 <h1>Wiednik</h1>
-<p class="lead">Zapytaj o raport Europejskiego Trybunału Obrachunkowego 28/2023 „Zamówienia publiczne w UE”. Odpowiedź zawiera cytaty i numery stron polskiego PDF-u.</p>
-<div id="examples">
-<button type="button">Jak zmienił się udział postępowań z jedną ofertą między 2011 a 2021 rokiem?</button>
-<button type="button">W których trzech państwach udział postępowań z jedną ofertą nie przekraczał 20% na koniec 2021 roku?</button>
-<button type="button">Jaki dokładnie był odsetek postępowań z jedną ofertą w UE w 2025 roku według tego raportu?</button>
+<p class="lead" id="intro">Zapytaj o raport ETO 28/2023 „Zamówienia publiczne w UE”. Cytaty i strony pochodzą z wybranego wydania.</p>
+<form id="form">
+<div class="choices">
+<label><span id="interface-label">Język interfejsu</span>
+<select id="interface-language"><option value="pl" lang="pl">Polski</option><option value="en" lang="en">English</option></select></label>
+<label><span id="document-label">Wydanie raportu</span>
+<select id="document-language" disabled><option value="pl">Polskie (PL)</option></select></label>
+<label><span id="answer-label">Język odpowiedzi</span>
+<select id="answer-language" disabled><option value="pl">Polski</option></select></label>
 </div>
-<form id="form"><label for="question">Twoje pytanie</label>
+<div id="examples"></div>
+<label id="question-label" for="question">Twoje pytanie</label>
 <textarea id="question" maxlength="2000" required placeholder="Wpisz pytanie o raport…"></textarea>
-<button type="submit" id="submit">Zapytaj Wiednika</button></form>
+<button type="submit" id="submit" disabled>Zapytaj Wiednika</button>
+</form>
 <p id="status" role="status" aria-live="polite"></p>
 <section id="answer" aria-live="polite" hidden></section>
-<footer>Demo obejmuje jeden raport. Gdy źródła nie uzasadniają odpowiedzi, Wiednik informuje o braku podstaw. Pytanie i wybrane fragmenty raportu są przesyłane do OpenAI; nie wpisuj danych poufnych ani osobowych.</footer>
+<details id="sources" hidden><summary id="source-label">Cytaty źródłowe</summary><div id="source-list"></div></details>
+<footer id="privacy">Pytanie i znalezione fragmenty raportu są przesyłane do OpenAI w celu wyboru dowodów. Nie wpisuj danych poufnych ani osobowych.</footer>
 </main>
 <script nonce="{{NONCE}}">
-const form=document.getElementById('form'),question=document.getElementById('question'),button=document.getElementById('submit'),status=document.getElementById('status'),answer=document.getElementById('answer');
-document.querySelectorAll('#examples button').forEach(b=>b.addEventListener('click',()=>{question.value=b.textContent;question.focus()}));
-form.addEventListener('submit',async e=>{
- e.preventDefault();if(!question.value.trim()||button.disabled)return;
- button.disabled=true;answer.hidden=true;answer.textContent='';status.textContent='Sprawdzam raport i źródła…';
+const copies = {
+ pl: {
+  title:'Wiednik — demo zamówień publicznych',
+  intro:'Zapytaj o raport ETO 28/2023 „Zamówienia publiczne w UE”. Cytaty i strony pochodzą z wybranego wydania.',
+  interfaceLabel:'Język interfejsu',documentLabel:'Wydanie raportu',answerLabel:'Język odpowiedzi',
+  questionLabel:'Twoje pytanie',placeholder:'Wpisz pytanie o raport…',submit:'Zapytaj Wiednika',
+  sourceLabel:'Cytaty źródłowe',pdfPages:'Strony PDF',
+  privacy:'Pytanie i znalezione fragmenty raportu są przesyłane do OpenAI w celu wyboru dowodów. Nie wpisuj danych poufnych ani osobowych.',
+  editions:{pl:'Polskie (PL)',en:'Angielskie (EN)'},languages:{pl:'Polski',en:'Angielski'},
+  loading:'Sprawdzam dostępne wydania…',asking:'Sprawdzam raport i źródła…',
+  legacy:'Ten runtime obsługuje polskie wydanie i odpowiedzi po polsku.',
+  done:seconds=>'Odpowiedź gotowa w '+seconds+' s.',
+  errors:{
+   invalid_question:'Wpisz pytanie o długości od 1 do 2000 znaków.',
+   invalid_language:'Wybrany język lub wydanie jest niedostępne.',
+   invalid_request:'Niepoprawne żądanie.',json_required:'Wymagane jest żądanie JSON.',
+   busy:'Trwa przetwarzanie innego pytania. Spróbuj za chwilę.',
+   request_limit:'Osiągnięto limit zapytań demo. Spróbuj później.',
+   deadline_exceeded:'Przekroczono czas oczekiwania na odpowiedź. Spróbuj ponownie później.',
+   request_read_timeout:'Przekroczono czas przesyłania pytania.',
+   host_not_allowed:'Żądanie pochodzi z niedozwolonego hosta.',
+   origin_not_allowed:'Żądanie pochodzi z niedozwolonej witryny.',
+   not_found:'Punkt końcowy odpowiedzi jest niedostępny.',
+   pipeline_failed:'Nie udało się przetworzyć pytania. Spróbuj ponownie później.',
+   internal_error:'Wystąpił błąd podczas przetwarzania pytania.',
+   unavailable:'Nie udało się uzyskać odpowiedzi. Spróbuj ponownie później.'
+  },
+  examples:edition=>[
+   'Jak zmienił się udział postępowań z jedną ofertą między 2011 a 2021 rokiem?',
+   'W których trzech państwach udział postępowań z jedną ofertą '+
+      (edition==='en'?'był poniżej 20%':'nie przekraczał 20%')+' na koniec 2021 roku?',
+   'Jaki dokładnie był odsetek postępowań z jedną ofertą w UE w 2025 roku według tego raportu?'
+  ]
+ },
+ en: {
+  title:'Wiednik — public procurement demo',
+  intro:'Ask about ECA Special Report 28/2023, “Public procurement in the EU”. Quotes and PDF pages come from the selected edition.',
+  interfaceLabel:'Interface language',documentLabel:'Report edition',answerLabel:'Answer language',
+  questionLabel:'Your question',placeholder:'Enter a question about the report…',submit:'Ask Wiednik',
+  sourceLabel:'Source quotes',pdfPages:'PDF pages',
+  privacy:'Your question and retrieved report excerpts are sent to OpenAI to select evidence. Do not enter confidential or personal information.',
+  editions:{pl:'Polish (PL)',en:'English (EN)'},languages:{pl:'Polish',en:'English'},
+  loading:'Checking available editions…',asking:'Checking the report and its sources…',
+  legacy:'This runtime supports the Polish edition and answers in Polish.',
+  done:seconds=>'Answer ready in '+seconds+' s.',
+  errors:{
+   invalid_question:'Enter a question between 1 and 2,000 characters.',
+   invalid_language:'The selected language or edition is unavailable.',
+   invalid_request:'Invalid request.',json_required:'A JSON request is required.',
+   busy:'Another question is being processed. Try again shortly.',
+   request_limit:'The demo query limit has been reached. Try again later.',
+   deadline_exceeded:'The answer timed out. Try again later.',
+   request_read_timeout:'The question could not be uploaded in time.',
+   host_not_allowed:'Requests from this host are not allowed.',
+   origin_not_allowed:'Requests from this website are not allowed.',
+   not_found:'The answer endpoint is unavailable.',
+   pipeline_failed:'Could not process the question. Try again later.',
+   internal_error:'An error occurred while processing the question.',
+   unavailable:'Could not get an answer. Try again later.'
+  },
+  examples:edition=>[
+   'How did the EU single bidding rate change between 2011 and 2021?',
+   'In which three EU member states was the share of single bidding '+
+      (edition==='en'?'below 20%':'at most 20%')+' at the end of 2021?',
+   'What exactly was the EU single bidding rate in 2025 according to this report?'
+  ]
+ }
+};
+const el = id=>document.getElementById(id);
+const form=el('form'), question=el('question'), button=el('submit'), status=el('status'), answer=el('answer');
+const interfaceLanguage=el('interface-language'), documentLanguage=el('document-language'), answerLanguage=el('answer-language');
+const sources=el('sources'), sourceList=el('source-list'), examples=el('examples');
+const languages=['pl','en'];
+let editions=['pl'], bilingual=false, ready=false, busy=false;
+let notice={kind:'loading'}, citations=[], citedEdition='pl';
+const copy=()=>copies[interfaceLanguage.value];
+
+function options(select, choices, labels, selected) {
+ select.replaceChildren(...choices.map(value=>{
+  const option=document.createElement('option');
+  option.value=value;option.textContent=labels[value];
+  return option;
+ }));
+ select.value=choices.includes(selected)?selected:choices[0];
+}
+
+function renderExamples() {
+ examples.replaceChildren(...copy().examples(documentLanguage.value).map(text=>{
+  const sample=document.createElement('button');
+  sample.type='button';sample.textContent=text;
+  sample.addEventListener('click',()=>{question.value=text;question.focus()});
+  return sample;
+ }));
+}
+
+function renderSources() {
+ sourceList.replaceChildren();
+ sources.hidden=citations.length===0;
+ for(const source of citations){
+  const title=document.createElement('strong');
+  const pages=document.createElement('p');
+  const quoteLanguage=languages.includes(source.quote_language)?source.quote_language:(!bilingual?citedEdition:null);
+  title.textContent=source.publisher+', '+source.title;
+  if(quoteLanguage)title.lang=quoteLanguage;
+  pages.textContent=copy().pdfPages+' '+source.pdf_pages.join(', ');
+  sourceList.append(title,pages);
+  for(const text of source.quotes){
+   const quote=document.createElement('blockquote');
+   quote.textContent=text;
+   if(quoteLanguage)quote.lang=quoteLanguage;
+   sourceList.append(quote);
+  }
+ }
+}
+
+function renderStatus() {
+ const t=copy();
+ if(notice.kind==='error'){
+  status.textContent=Object.hasOwn(t.errors,notice.code)?t.errors[notice.code]:t.errors.unavailable;
+ }else if(notice.kind==='done'){
+  status.textContent=Number.isFinite(notice.seconds)
+   ?t.done(new Intl.NumberFormat(interfaceLanguage.value,{minimumFractionDigits:1,maximumFractionDigits:1}).format(notice.seconds))
+   :t.done('—');
+ }else{
+  status.textContent=t[notice.kind]||'';
+ }
+}
+
+function renderInterface(selectedEdition=documentLanguage.value, selectedAnswer=answerLanguage.value) {
+ const t=copy();
+ document.documentElement.lang=interfaceLanguage.value;document.title=t.title;
+ for(const [id,key] of Object.entries({
+  intro:'intro','interface-label':'interfaceLabel','document-label':'documentLabel',
+  'answer-label':'answerLabel','question-label':'questionLabel','source-label':'sourceLabel',
+  privacy:'privacy',submit:'submit'
+ }))el(id).textContent=t[key];
+ question.placeholder=t.placeholder;
+ options(documentLanguage,editions,t.editions,selectedEdition);
+ options(answerLanguage,bilingual?languages:['pl'],t.languages,selectedAnswer);
+ documentLanguage.disabled=busy||!ready||editions.length===1;
+ answerLanguage.disabled=busy||!ready||!bilingual;
+ button.disabled=busy||!ready;
+ renderExamples();renderStatus();renderSources();
+}
+
+interfaceLanguage.addEventListener('change',()=>renderInterface());
+documentLanguage.addEventListener('change',renderExamples);
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const value=question.value.trim();
+ if(!ready||busy||!value)return;
+ busy=true;answer.hidden=true;answer.textContent='';
+ citations=[];notice={kind:'asking'};
+ citedEdition=documentLanguage.value;
+ const requestedLanguage=answerLanguage.value;
+ const payload={question:value};
+ if(bilingual){
+  payload.document_language=citedEdition;
+  payload.answer_language=requestedLanguage;
+ }
+ renderInterface();
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),65000);
  try{
-  const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:question.value.trim()}),signal:controller.signal});
+  const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(payload),signal:controller.signal});
   const data=await res.json();
-  if(!res.ok)throw new Error(data.message||'Nie udało się uzyskać odpowiedzi. Spróbuj ponownie później.');
-  answer.textContent=data.rendered_answer;answer.hidden=false;status.textContent=`Odpowiedź gotowa w ${data.elapsed_seconds.toFixed(1)} s.`;
- }catch(error){status.textContent=error.name==='AbortError'?'Przekroczono czas oczekiwania. Spróbuj ponownie później.':error.message}
- finally{clearTimeout(timer);button.disabled=false}
+  if(!res.ok){
+   notice={kind:'error',code:data.error_code};
+   return;
+  }
+  if(typeof data.rendered_answer!=='string')throw new Error('Invalid response');
+  answer.textContent=data.rendered_answer;
+  answer.lang=languages.includes(data.answer_language)?data.answer_language:requestedLanguage;
+  answer.hidden=false;
+  citations=Array.isArray(data.sources)?data.sources:[];
+  notice={kind:'done',seconds:data.elapsed_seconds};
+ }catch(error){
+  notice={kind:'error',code:error.name==='AbortError'?'deadline_exceeded':'unavailable'};
+ }finally{
+  clearTimeout(timer);
+  busy=false;
+  renderInterface();
+ }
 });
+
+async function initialize() {
+ renderInterface();
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+ let defaultEdition='pl',defaultAnswer='pl';
+ try{
+  const res=await fetch('/version',{signal:controller.signal});
+  if(res.ok){
+   const version=await res.json();
+   if(version.indexes){
+    const available=languages.filter(code=>typeof version.indexes[code]==='string');
+    if(available.length){
+     editions=available;bilingual=true;
+     defaultEdition=version.document_language;defaultAnswer=version.answer_language;
+    }
+   }
+  }
+ }catch{
+  // Older runtimes and unavailable version metadata use the Polish request contract.
+ }finally{
+  clearTimeout(timer);
+  ready=true;notice={kind:bilingual?'idle':'legacy'};
+  renderInterface(defaultEdition,defaultAnswer);
+ }
+}
+initialize();
 </script>
 </html>

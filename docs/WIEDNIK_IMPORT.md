@@ -1,9 +1,9 @@
 # Import runtime’u Wiednik PL
 
-[Manifest](../imports/wiednik-pl.json) opisuje pierwszy import z przypiętego
-commita `home-rag` do `home-rag-public`. Zawiera mapę wejść, ścieżek docelowych
-i hashy. Import wykonuje skrypt opisany poniżej. Konfiguracja wdrożenia
-pozostaje osobnym zadaniem.
+[Manifest](../imports/wiednik-pl.json) opisuje wykonaną aktualizację
+importu z `home-rag` do commita `7aa772b8275117cc34b37e6ca9a32f013df34eb3`.
+Zawiera mapę wejść, ścieżek docelowych i hashy. Import wykonuje skrypt
+opisany poniżej. Konfiguracja wdrożenia pozostaje osobnym zadaniem.
 
 ## Własność i aktualizacja
 
@@ -71,6 +71,65 @@ pozostaw pliki i katalogi docelowe bez zmian z innych procesów. Operacja
 wymaga jednego systemu plików dla repozytorium i celów zapisu. Nagłe
 zakończenie procesu lub awaria systemu może wymagać ręcznego odzyskania.
 
+## Zgoda na zestaw EN i profile
+
+Dostarczono poniższe zatwierdzone bajty osobno podczas aktualizacji.
+Profile pozostają własnością `home-rag-public`.
+[Potwierdzenie osobnej dostawy](../imports/wiednik-pl.en-profiles-and-suite.receipt.json)
+zapisuje pochodzenie zestawu i obu ręcznie zastosowanych profili.
+
+| Plik docelowy | SHA256 |
+| --- | --- |
+| `runtime/wiednik/config/evaluation/wiednik_en_eca_2023_28_v1.json` | `b77fd4d55d64992158da8104fd426c1866ea9e9b33b1138042dd891a6e0d6bc1` |
+| `runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json` | `8a09f5b8d5cb7687d9ee10bd5ff9a953da1104d7b1cb0f0d492808807e455548` |
+| `runtime/wiednik/config/demo/wiednik_en/eca_2023_28.json` | `403cfbd9c426e873ebd56539390e785fe9bb8c446c59b6bd7f6258b158155734` |
+
+Bajty zestawu EN są identyczne w przejrzanym commicie
+`c6d6d9d432ae179173f448517cc026e384cd7fa2` i w obecnej przypiętej rewizji.
+Zestaw wymaga [atrybucji ETO](ETO_ATTRIBUTION.md). Profil PL dodaje
+`language: "pl"`. Profil EN pomija ścieżki robocze z `home-rag`.
+Manifest zachowuje stan sprzed osobnej dostawy. Jej wykonanie zapisano
+w potwierdzeniu powiązanym z hashem manifestu i potwierdzeniem importu.
+Zgoda nie obejmuje indeksu, raportu embeddingów ani włączenia EN.
+
+## Zakres aktualizacji PL/EN
+
+- Runtime zachowuje tryb HTTP `--native-retrieval` i domyślne ustawienia
+  PL. Nowy `wiednik_language.py` jest zależnością wspólną.
+  `assess_evidence.py` jest odczytywany przy uruchomieniu odziedziczonego
+  CLI `ask_wiednik.py` przez `ask.py`. Ten tryb nadal jest poza wsparciem HTTP.
+- Importer pozostawia istniejące UI i profil PL jako `KEEP`. Ich hashe
+  w `bootstrap_files` opisują pierwszy import. Propozycje zmian opisuje
+  `public_owned_updates`, w tym nowy profil EN na chronionej ścieżce.
+  Profile zastosowano ręcznie. Ich faktyczną dostawę razem z zestawem
+  regresyjnym EN rejestruje
+  `imports/wiednik-pl.en-profiles-and-suite.receipt.json`. Pola
+  `delivery_status` w przypiętym manifeście opisują stan planu importu.
+  Przygotowane UI i profil PL zachowują domyślną obsługę PL po
+  aktualizacji samego runtime’u.
+- Uruchomienie EN wymaga zatwierdzonego profilu, osobnej pary indeks–raport
+  i tego samego przypiętego E5. Dopiero po dostawie przekaż
+  `--additional-profile config/demo/wiednik_en/eca_2023_28.json` i podmontuj
+  `.wiednik-local/inputs/index-en/` tylko do odczytu pod ścieżkę indeksu EN
+  z profilu. Sprawdź równocześnie oba hashe indeksów. Domyślne opcje
+  Compose i konfiguracja VPS pozostają poza tym importem.
+  [Lokalna nakładka PL/EN i wyniki weryfikacji](WIEDNIK_LOCAL_PL_EN.md)
+  opisują kandydata z osobną migawką. Potwierdzenia dostaw indeksów PL
+  i EN oraz modelu E5 zapisują zgodę `local-use-only`. Zestawy regresyjne
+  mają osobne zgody na dystrybucję.
+- `requires` opisuje zależności objęte rejestrem importu. `external_requires`
+  zapisuje dodatkowe odczyty testów, których importer nie egzekwuje:
+  testy ewaluacji i OpenAI PL czytają osobno dostarczony zestaw PL, a
+  test dwujęzyczny czyta oba zestawy, oba profile i UI. Test dwujęzyczny
+  korzysta z atrap oraz tymczasowego indeksu. Do uruchomienia tego testu
+  pełny indeks EN i E5 są zbędne. Poprawiony test zatwierdzono na
+  podstawie SHA256 i zaimportowano. Zestaw EN dostarczono osobno.
+- Bezpośrednie zależności Pythona i odczyty plików sprawdzaj w odizolowanym
+  drzewie. Narzędzia deweloperskie `prepare_wiednik_native.py` i
+  `validate_wiednik_bilingual.py` pozostają w `home-rag`. Drugie wymaga
+  pełnego zestawu testów i historycznych wyników PL/EN. PDF, dane pośrednie,
+  archiwa modeli i zapisane przebiegi nie są częścią aktualizacji runtime’u.
+
 ## Katalog roboczy i granice uruchomienia
 
 Wspierany zakres to Wiednik HTTP z `--native-retrieval`. Katalog roboczy
@@ -91,7 +150,13 @@ pliku musi wynosić `0600`. Przygotowanie modelu i indeksu odbywa się osobno.
 W trybie HTTP pytanie i wybrane fragmenty trafiają do OpenAI, także kiedy
 serwer nasłuchuje na loopbacku.
 
-Przed montowaniem danych repo publiczne musi zapewnić wykluczenia dla
+Lokalny Compose pobiera wejścia i stan z ignorowanego
+`.wiednik-local/`. Ścieżki `runtime/wiednik/data/` opisane w manifeście
+są docelowymi ścieżkami w aplikacji. Przy pracy na hoście umieszczaj
+artefakty w `.wiednik-local/`.
+
+Przed montowaniem danych z podkatalogu aplikacji repo publiczne musi
+zapewnić wykluczenia dla
 `runtime/wiednik/data/` w Git i kontekście budowy obrazu. Istniejące reguły
 zakotwiczone w głównym `/data/` nie obejmują tego podkatalogu. Wyklucz też
 sekrety i stan operatora, jeśli katalog budowy obejmuje jakąkolwiek ich
@@ -112,6 +177,25 @@ nie uruchamia ich poleceń. Tryb `docker run`, resident retriever, lokalne
 CLI Ollamy i uruchamianie eksperymentów pozostają poza zakresem wsparcia.
 Późniejsze ograniczenie tych importów wymaga zmiany i testów w `home-rag`.
 
+Jeśli osobno zatwierdzisz sam zakres runtime, jego zapis utworzy nowe
+potwierdzenie. Przed osobnym importem weryfikacji przelicz
+`previous_import` i wszystkie `previous_target_sha256` względem tego
+potwierdzenia, a następnie ponów dry-run. Blokada w `--scope all`
+dotyczy całej wybranej operacji.
+
+## Weryfikacja publicznego UI
+
+`node --test tests/test_wiednik_ui.cjs` sprawdza lokalizację, przykłady
+PL/EN i treść żądań z atrapami DOM i `fetch`. Aktualny plik UI zastępuje
+wcześniejszą propozycję UI z przeglądu manifestu. Interfejs rozpoznaje
+włączone wydania z `/version`. Starszy runtime PL zachowuje żądanie z samym
+`question`, a interfejs można przełączyć na EN niezależnie.
+
+Strukturalna lista `sources` pozwala oznaczyć język osobnych cytatów w
+rozwijanej sekcji. `rendered_answer` pozostaje jednolitym tekstem.
+Oznaczenie języka cytatów wewnątrz tego bloku wymaga uporządkowanych
+bloków tekstu i cytatów w kontrakcie odpowiedzi.
+
 ## Weryfikacja bez API po zatwierdzeniu importu
 
 Testy `test_wiednik_openai.py` i `test_wiednik_openai_live.py` wymagają
@@ -129,7 +213,7 @@ w katalogach tymczasowych.
    podprocesów bez sąsiedniego checkoutu i dodatkowego `PYTHONPATH`.
    Sprawdź odmowę startu z brakującym profilem, indeksem lub raportem
    oraz z podmienionym indeksem.
-2. Uruchom sześć wskazanych w manifeście zestawów `offline-required`
+2. Uruchom wskazane w manifeście zestawy `offline-required`
    przy użyciu Pythona 3.11, zatwierdzonych fixture’ów, zapisywalnych
    katalogów tymczasowych i dostępnego loopbacku. Testy HTTP używają
    atrap, a testy nadzorcy uruchamiają lokalne podprocesy z danymi

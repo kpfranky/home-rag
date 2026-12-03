@@ -48,3 +48,4 @@ data/docling/*
 
 # Local Wiednik inputs and state
 /.wiednik-local/
+/runtime/wiednik/data/

@@ -146,6 +146,24 @@ class HTTPTests(unittest.TestCase):
             self.assertEqual(app.ask(question,uuid.uuid4().hex)[0],400)
         app.executor.assert_not_called()
 
+    def test_request_can_select_answer_language_but_cannot_enable_an_index(self):
+        def executor(config,root):
+            self.assertEqual(config.answer_language,'en')
+            self.assertEqual(config.profile,Path('profile.json'))
+            out=config.output_dir
+            out.mkdir()
+            value=answer(config.question)
+            value.update(answer_language='en',document_language='pl')
+            (out/'answer.json').write_text(json.dumps(value))
+            return {'status':'completed'}
+        base=self.server(self.app(executor))
+        status,result,_=self.post(base,{'question':'Q','document_language':'pl','answer_language':'en'})
+        self.assertEqual((status,result['answer_language'],result['sources'][0]['quote_language']),
+                         (200,'en','pl'))
+        for field in ({'document_language':'en'},{'answer_language':'de'},{'answer_language':None}):
+            status,_,_=self.post(base,{'question':'Q',**field})
+            self.assertEqual(status,400)
+
     def test_health_version_and_frontend_do_not_call_model(self):
         executor=Mock();app=self.app(executor);base=self.server(app)
         for path in ('/health','/version','/'):

@@ -11,6 +11,7 @@ import time
 import ask
 import ask_wiednik
 from evaluate_rag import inspect_result, load_suite, normalized
+from wiednik_language import LANGUAGES
 
 
 def inspect(case, presentation, answer, search):
@@ -97,8 +98,9 @@ def evaluate(args, root=None, executor=None):
             if suite_path.read_bytes() != suite_raw or profile.read_bytes() != profile_raw:
                 raise ValueError('Suite or profile changed during evaluation')
             # Only question/runtime settings enter the pipeline, never the expected answer or reference patterns.
-            config = ask_wiednik.parser().parse_args([case['question'], '--profile', str(profile),
-                '--model', args.model, '--output-dir', str(destination)])
+            config = ask_wiednik.parser().parse_args(['--profile', str(profile),
+                '--answer-language', args.answer_language, '--model', args.model,
+                '--output-dir', str(destination), '--', case['question']])
             with (output/(case['id']+'.log')).open('w', encoding='utf-8') as log, redirect_stdout(log):
                 executor(config, root=root)
             presentation = json.loads((destination/'answer.json').read_bytes())
@@ -135,6 +137,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--suite', type=Path, default=Path('config/evaluation/wiednik_pl_eca_2023_28_v1.json'))
     p.add_argument('--profile', type=Path, default=Path('config/demo/wiednik_pl/eca_2023_28.json'))
+    p.add_argument('--answer-language', choices=LANGUAGES, default='pl')
     p.add_argument('--output-dir', type=Path, default=Path('data/evaluations/wiednik_pl/eca_2023_28_baseline_v010'))
     p.add_argument('--case', action='append')
     p.add_argument('--model', default='qwen3.5:4b')

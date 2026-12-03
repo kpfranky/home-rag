@@ -1,0 +1,57 @@
+name: wiednik-pl-en-local
+
+services:
+  wiednik:
+    command:
+      - scripts/serve_wiednik.py
+      - --native-retrieval
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8766"
+      - --origin
+      - http://127.0.0.1:8767
+      - --profile
+      - config/demo/wiednik_pl/eca_2023_28.json
+      - --additional-profile
+      - config/demo/wiednik_en/eca_2023_28.json
+      - --output-dir
+      - data/state
+      - --key-file
+      - /run/wiednik/openai.env
+      - --revision
+      - "${WIEDNIK_SOURCE_COMMIT:?Set source_commit from the import manifest}"
+    ports: !override
+      - host_ip: "127.0.0.1"
+        published: "8767"
+        target: 8766
+    volumes:
+      - type: bind
+        source: ./.wiednik-local/code-pl-en/scripts
+        target: /work/scripts
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.wiednik-local/code-pl-en/web
+        target: /work/web
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.wiednik-local/code-pl-en/config/demo
+        target: /work/config/demo
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.wiednik-local/inputs/index-en
+        target: /work/data/indexes/wiednik_en/eca_2023_28_v010
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.wiednik-local/state-pl-en
+        target: /work/data/state
+        bind:
+          create_host_path: false

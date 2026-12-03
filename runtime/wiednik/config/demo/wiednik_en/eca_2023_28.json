@@ -1,0 +1,15 @@
+{
+  "schema_name": "wiednik-document-profile",
+  "schema_version": 1,
+  "document_id": "eca_sr_2023_28_en",
+  "language": "en",
+  "publisher": "European Court of Auditors",
+  "title": "Special report 28/2023: Public procurement in the EU",
+  "source_url": "https://www.eca.europa.eu/ECAPublications/SR-2023-28/SR-2023-28_EN.pdf",
+  "source_sha256": "620c6d6798c08f27dbf2d36f5c8bc24f593dc0fc1391be23dd79bcf5db671e00",
+  "source_pdf_pages": 69,
+  "index_sha256": "cbda517da7f895f1c6ad67e5bc099a11bbc25b66cc32b758a77647d798445916",
+  "index_dir": "data/indexes/wiednik_en/eca_2023_28_v010",
+  "model_id": "intfloat/multilingual-e5-small",
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+}

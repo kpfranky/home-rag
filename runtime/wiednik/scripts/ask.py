@@ -10,6 +10,7 @@ import subprocess
 import time
 import sys
 import uuid
+from wiednik_language import LANGUAGES
 
 VERSION = '0.2.7'
 DEFAULT_INDEX = 'data/pages/sample_book_100_ocr/table_v010'
@@ -26,6 +27,8 @@ def parser():
     result.add_argument('--assessment-prompt', choices=('legacy','compact'), default='legacy')
     result.add_argument('--native-evidence-policy', action='store_true',
                         help='Opt-in year checks and completion of native PDF block evidence')
+    result.add_argument('--wiednik-profile', type=Path)
+    result.add_argument('--answer-language', choices=LANGUAGES, default='pl')
     result.add_argument('--model', default='qwen3.5:4b')
     result.add_argument('--think', choices=('false', 'true', 'auto'), default='false')
     result.add_argument('--top-k', type=int, default=8)
@@ -60,6 +63,9 @@ def run_pipeline(args, root=None, runner=None):
     prompt_mode=getattr(args,'assessment_prompt','legacy')
     if prompt_mode not in {'legacy','compact'}:raise ValueError('Unknown assessment prompt mode')
     if args.answer_mode!='evidence-first' and prompt_mode!='legacy':raise ValueError('Compact assessment requires evidence-first mode')
+    wiednik_profile = getattr(args, 'wiednik_profile', None)
+    if wiednik_profile and args.answer_mode != 'evidence-first':
+        raise ValueError('Wiednik profile requires evidence-first mode')
     resident=getattr(args,'retriever_container',None)
     if resident and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}',resident):raise ValueError('Invalid retriever container name')
     rerank=getattr(args,'rerank',False)
@@ -96,6 +102,9 @@ def run_pipeline(args, root=None, runner=None):
          '--presentation', presentation, '--output', str(answer)],
     ]
     if args.answer_mode=='evidence-first':commands[1] += ['--assessment-prompt',prompt_mode]
+    if wiednik_profile:
+        commands[1] += ['--wiednik-profile',str(within(root,wiednik_profile)),
+                        '--answer-language',getattr(args,'answer_language','pl')]
     if getattr(args, 'native_evidence_policy', False):
         if args.answer_mode != 'evidence-first':
             raise ValueError('Native evidence policy requires evidence-first mode')

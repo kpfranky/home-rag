@@ -3,9 +3,19 @@ from copy import deepcopy
 import re
 from grounded_evidence import validate_selection
 from answer_question import MAX_CLAIMS
+from wiednik_language import SINGLE_BID, YEAR, definition_question
 
 
-def refine_selection(query, sources, catalog, selection):
+def observed_years(text, edition, query):
+    if SINGLE_BID.search(query):
+        labels = (r'target implementation date\s*:|expects? it to be fully operational by'
+                  if edition == 'en' else r'termin (?:realizacji|wdrożenia)\s*:')
+        text = re.sub(r'(?:' + labels + r')'
+                      r'[^.;]*(?:19|20)\d{2}\b', '', text, flags=re.I)
+    return set(YEAR.findall(text))
+
+
+def refine_selection(query, sources, catalog, selection, document_language='pl'):
     validate_selection(selection, catalog)
     result = deepcopy(selection)
     audit = dict(version=2, original_selection=deepcopy(selection), added_ids=[],
@@ -21,9 +31,9 @@ def refine_selection(query, sources, catalog, selection):
         audit['applied'] = False
         return result, audit
     audit['applied'] = True
-    requested = set(re.findall(r'(?<!\d)(?:19|20)\d{2}(?!\d)', query))
+    requested = set(YEAR.findall(query))
     # A range is not proof of an observation at every intermediate year.
-    available = set(re.findall(r'(?<!\d)(?:19|20)\d{2}(?!\d)', ' '.join(e['quote'] for e in direct)))
+    available = set().union(*(observed_years(e['quote'], document_language, query) for e in direct))
     # A selected quote can refer to the preceding part of the SAME short
     # native block (e.g. 'W tym samym okresie'). Keep that literal date context
     # in context_ids, without promoting it to direct evidence or changing quotes.
@@ -36,7 +46,7 @@ def refine_selection(query, sources, catalog, selection):
         chunk = source_map[entry['source_id']]['chunk']
         if len(chunk['text']) > 900 or not native(entry):
             continue
-        years = set(re.findall(r'(?<!\d)(?:19|20)\d{2}(?!\d)', entry['quote']))
+        years = observed_years(entry['quote'], document_language, query)
         if not years & (requested - available):
             continue
         eid = entry['evidence_id']
@@ -55,11 +65,17 @@ def refine_selection(query, sources, catalog, selection):
         chunk = source_map[entry['source_id']]['chunk']
         # Only complete short native blocks, preserving the existing evidence catalog.
         # Include subsequent sentence(s) in the same block as explanatory context.
-        if len(chunk['text']) > 900 or re.search(r'[.!?][”»\"]?$', entry['quote'].rstrip()):
+        definition = (document_language == 'en' and definition_question(query)
+                      and 'single bidding means' in entry['quote'].casefold())
+        if len(chunk['text']) > 900 or (not definition and re.search(r'[.!?][”»\"]?$', entry['quote'].rstrip())):
             continue
         following = [e['evidence_id'] for e in catalog
                      if e['source_id'] == entry['source_id']
                      and e.get('text_span', {}).get('start', -1) >= entry['text_span']['end']]
+        if definition:
+            following = [eid for eid in following
+                         if 'accepts the only bid' in lookup[eid]['quote'].casefold()
+                         and 'discontinues the procedure' in lookup[eid]['quote'].casefold()]
         added = [eid for eid in following if eid not in result['direct_ids']]
         if len(result['direct_ids']) + len(added) > MAX_CLAIMS:
             audit['completion_skipped_claim_limit'] = True

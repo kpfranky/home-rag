@@ -1,48 +1,20 @@
 {
   "copied": [
-    "runtime/wiednik/scripts/answer_presentation.py",
-    "runtime/wiednik/scripts/answer_question.py",
-    "runtime/wiednik/scripts/apply_chart_issue_policy.py",
     "runtime/wiednik/scripts/ask.py",
     "runtime/wiednik/scripts/ask_wiednik.py",
     "runtime/wiednik/scripts/ask_wiednik_openai.py",
-    "runtime/wiednik/scripts/assess_sources.py",
     "runtime/wiednik/scripts/assessment_prompt.py",
-    "runtime/wiednik/scripts/build_reviewed_chart_data.py",
-    "runtime/wiednik/scripts/build_reviewed_diagram_data.py",
-    "runtime/wiednik/scripts/build_reviewed_photo_data.py",
-    "runtime/wiednik/scripts/chart_evidence.py",
     "runtime/wiednik/scripts/compare_wiednik_openai.py",
-    "runtime/wiednik/scripts/diagram_evidence.py",
-    "runtime/wiednik/scripts/embed_chunks.py",
-    "runtime/wiednik/scripts/evaluate_rag.py",
     "runtime/wiednik/scripts/evaluate_wiednik.py",
-    "runtime/wiednik/scripts/grounded_evidence.py",
     "runtime/wiednik/scripts/native_evidence_policy.py",
-    "runtime/wiednik/scripts/openai_evidence_client.py",
-    "runtime/wiednik/scripts/photo_evidence.py",
-    "runtime/wiednik/scripts/report_boundaries.py",
-    "runtime/wiednik/scripts/search_chunks.py",
     "runtime/wiednik/scripts/serve_wiednik.py",
-    "runtime/wiednik/scripts/source_citations.py",
-    "runtime/wiednik/scripts/table_columns.py",
-    "runtime/wiednik/scripts/table_scope.py",
     "runtime/wiednik/scripts/wiednik_presentation.py",
     "runtime/wiednik/scripts/wiednik_public_presentation.py",
-    "runtime/wiednik/web/wiednik.html",
-    "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json",
+    "runtime/wiednik/scripts/assess_evidence.py",
+    "runtime/wiednik/scripts/wiednik_language.py",
     "runtime/wiednik/tests/test_wiednik_http.py",
-    "runtime/wiednik/tests/test_wiednik_openai.py",
-    "runtime/wiednik/tests/test_wiednik_openai_live.py",
-    "runtime/wiednik/tests/test_wiednik_presentation.py",
-    "runtime/wiednik/tests/test_wiednik_native_evidence.py",
-    "runtime/wiednik/tests/test_wiednik_year_context.py",
-    "runtime/wiednik/scripts/smoke_wiednik_http.py",
-    "runtime/wiednik/scripts/evaluate_wiednik_openai.py",
-    "runtime/wiednik/tests/fixtures/wiednik_native_evidence_v1.json",
-    "runtime/wiednik/tests/fixtures/wiednik_year_context_v1.json",
-    "runtime/wiednik/tests/test_wiednik_public_http.py",
-    "runtime/wiednik/scripts/evaluate_wiednik_http.py"
+    "runtime/wiednik/tests/test_wiednik_evaluation.py",
+    "runtime/wiednik/tests/test_wiednik_bilingual.py"
   ],
   "files": {
     "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json": {
@@ -71,20 +43,26 @@
     },
     "runtime/wiednik/scripts/ask.py": {
       "git_mode": "100644",
-      "sha256": "04a2d034efbb12435018e6a86dff5cf00e6e20e0c12a26cc387e831d87949b2b",
+      "sha256": "b60f75377ef9fced572f98a13acde6a4fab29d2bc10b517129add348b365a21e",
       "source": "scripts/ask.py",
       "update": "managed"
     },
     "runtime/wiednik/scripts/ask_wiednik.py": {
       "git_mode": "100644",
-      "sha256": "faa1290757e2e7af57742e634c4b2cbc9b8bcbdb4cc18d7d2431fb0ccad88cc4",
+      "sha256": "e927f485ad0654c50f2b0d69d248bb62ab70bcc257c800fa5236b4b9ea11b0a0",
       "source": "scripts/ask_wiednik.py",
       "update": "managed"
     },
     "runtime/wiednik/scripts/ask_wiednik_openai.py": {
       "git_mode": "100644",
-      "sha256": "9aa4db0e7682d62c8e68f7743a89fef4b23b12bec75072c812b592033b680391",
+      "sha256": "08f6bb655a26b93e7498c551d6a94aa3a4f67244c2a3a48f8919dd3a9661a899",
       "source": "scripts/ask_wiednik_openai.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/scripts/assess_evidence.py": {
+      "git_mode": "100644",
+      "sha256": "76c16e6aa65fe36933d8276d5c59f9aeb360af9e7f1ceb0585fe316672a825d4",
+      "source": "scripts/assess_evidence.py",
       "update": "managed"
     },
     "runtime/wiednik/scripts/assess_sources.py": {
@@ -95,7 +73,7 @@
     },
     "runtime/wiednik/scripts/assessment_prompt.py": {
       "git_mode": "100644",
-      "sha256": "a3778f27dba8660758cec6791ddbbea4520a442c5a84a2ee483b6068b8271079",
+      "sha256": "ba02d30603cbeb819059b52c4a91fa799b4416284150f79360065158c089fb8f",
       "source": "scripts/assessment_prompt.py",
       "update": "managed"
     },
@@ -125,7 +103,7 @@
     },
     "runtime/wiednik/scripts/compare_wiednik_openai.py": {
       "git_mode": "100644",
-      "sha256": "43da7df4ffda9ca00dfe973f4ff5245e56759c78efea9b92dd3f5265546be341",
+      "sha256": "0c32831e976579b04f4f26b379f8bb2ec443a532130d5c5fe3f70e707c247e5c",
       "source": "scripts/compare_wiednik_openai.py",
       "update": "managed"
     },
@@ -149,7 +127,7 @@
     },
     "runtime/wiednik/scripts/evaluate_wiednik.py": {
       "git_mode": "100644",
-      "sha256": "27540d7a770a86ba662b0b40c9fa0e13ccb2d66da3d5e83c7253a3a6cf023afc",
+      "sha256": "c45f648879fb48f4b1bb0faf1db56f21516e0f7dd9d4f818208d0beaa3fd11cd",
       "source": "scripts/evaluate_wiednik.py",
       "update": "managed"
     },
@@ -173,7 +151,7 @@
     },
     "runtime/wiednik/scripts/native_evidence_policy.py": {
       "git_mode": "100644",
-      "sha256": "e1a7dd60042d95ec506e68abc86bbcacf681db87e320d02871520b90afe7a350",
+      "sha256": "b9f9588176f559c83a6a76425e55bf578371a881fcbfb7ba0ef939c94241938d",
       "source": "scripts/native_evidence_policy.py",
       "update": "managed"
     },
@@ -203,7 +181,7 @@
     },
     "runtime/wiednik/scripts/serve_wiednik.py": {
       "git_mode": "100644",
-      "sha256": "4af9ae7f01161843fe17b6b46c94116da8660c863ac831ad11e1467979f11e23",
+      "sha256": "d14cd9480789a651b8e1a3f4e14a7a7f267e239496202e31daf79dfe2cd267c1",
       "source": "scripts/serve_wiednik.py",
       "update": "managed"
     },
@@ -231,15 +209,21 @@
       "source": "scripts/table_scope.py",
       "update": "managed"
     },
+    "runtime/wiednik/scripts/wiednik_language.py": {
+      "git_mode": "100644",
+      "sha256": "236d5b552f33c47930da94e9f45c7d52df05f617bbd53815a5a8407352e0c337",
+      "source": "scripts/wiednik_language.py",
+      "update": "managed"
+    },
     "runtime/wiednik/scripts/wiednik_presentation.py": {
       "git_mode": "100644",
-      "sha256": "7592c6dadd1899151e045a4627cc40d420c611b07ff3f65a0b14d5a07df1365e",
+      "sha256": "c82027cd8c3c69feb211f67af7e39a6d478eca5a585ffc9986d313d27035259d",
       "source": "scripts/wiednik_presentation.py",
       "update": "managed"
     },
     "runtime/wiednik/scripts/wiednik_public_presentation.py": {
       "git_mode": "100644",
-      "sha256": "16cebd980f5e836264b9ec2d019617f6e2846e4c1922663e582fff1988b03f52",
+      "sha256": "c0dec86a2e85ef1fa034d2ecb7bb412e662fa994b31ce628cf11778ac906932d",
       "source": "scripts/wiednik_public_presentation.py",
       "update": "managed"
     },
@@ -255,9 +239,21 @@
       "source": "tests/fixtures/wiednik_year_context_v1.json",
       "update": "managed"
     },
+    "runtime/wiednik/tests/test_wiednik_bilingual.py": {
+      "git_mode": "100644",
+      "sha256": "d68bf83dcc3ade459acfc05c2cab59ba4737f4407faed65091846b6ea2510de7",
+      "source": "tests/test_wiednik_bilingual.py",
+      "update": "managed"
+    },
+    "runtime/wiednik/tests/test_wiednik_evaluation.py": {
+      "git_mode": "100644",
+      "sha256": "3325d39f0911cae67a75cc023dddea61bd5ff90b9631cd9f1aa15fb0bb811c88",
+      "source": "tests/test_wiednik_evaluation.py",
+      "update": "managed"
+    },
     "runtime/wiednik/tests/test_wiednik_http.py": {
       "git_mode": "100644",
-      "sha256": "1b690bb27c5450ef6f72edba898e564d0c4c39db08ddd3798f39e6718a5ed4c4",
+      "sha256": "102c035d5fa695135f0bd1e42b611a76a529fbecdda9d6e96fc8160171090146",
       "source": "tests/test_wiednik_http.py",
       "update": "managed"
     },
@@ -304,9 +300,9 @@
       "update": "bootstrap-only"
     }
   },
-  "manifest_sha256": "e0dd0b76318e17e7750f77afcc826441c580d2349d6f5fca5b3c80e07fb3aed7",
-  "previous_import": null,
+  "manifest_sha256": "4dc297fb079e9b741966941e353fd38c9ce7a0b457ccf2b4253c69796725b456",
+  "previous_import": "05a4b97d68f838a339f07d5859974b761fbd6533bfba499ebe38b78e9454e07c",
   "schema_version": 1,
   "scope": "all",
-  "source_commit": "5b72e0cc09bc3e053c55ab5f2570a5d42e279455"
+  "source_commit": "7aa772b8275117cc34b37e6ca9a32f013df34eb3"
 }

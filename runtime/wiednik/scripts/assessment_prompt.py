@@ -67,3 +67,21 @@ def prompt_metrics(query, sources, catalog, mode):
     return messages, {'mode': mode, 'version': 1, 'characters': size(messages),
                       'legacy_characters': size(legacy), 'evidence_count': len(catalog),
                       'source_count': len(sources), 'quotes_truncated': False}
+
+
+def wiednik_prompt(query, sources, catalog, document_language, answer_language):
+    messages, metrics = prompt_metrics(query, sources, catalog, 'compact')
+    if document_language == answer_language == 'pl':
+        return messages, metrics
+    addition = (
+        f"\nThe report edition language is {document_language}. The response language is {answer_language}; "
+        "the question may be in either Polish or English. Match meaning across languages. "
+        "Return only IDs of literal source evidence. Do not translate quotes or generate prose. "
+        "An implementation deadline is not an observation for that year. "
+        "Preserve numerical qualifiers, time, negation, and country qualifications. "
+        "For a definition, select the definition and its directly relevant continuation. "
+        "If the supplied report does not answer the question, leave direct_ids empty."
+    )
+    messages[0]['content'] += addition
+    metrics['characters'] += len(addition)
+    return messages, metrics

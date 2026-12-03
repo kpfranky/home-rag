@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "source_repository": "home-rag",
-  "source_commit": "5b72e0cc09bc3e053c55ab5f2570a5d42e279455",
+  "source_commit": "7aa772b8275117cc34b37e6ca9a32f013df34eb3",
   "historical_runtime_commit": "b7126ab05693e4b6a9678d9bd5656e688f6d5aa5",
   "target_repository": "home-rag-public",
   "target_base_commit": "ec18161f311e75fbba3b1ea0acdae748d8f31c9c",
   "app_root": "runtime/wiednik",
   "supported_mode": "native-retrieval",
-  "previous_import": null,
+  "previous_import": "05a4b97d68f838a339f07d5859974b761fbd6533bfba499ebe38b78e9454e07c",
   "policy": {
     "source": "pinned-git-blobs-only",
     "initial_target": "must-be-absent",
-    "later_managed_targets": "must-match-previous-manifest-sha256",
+    "later_managed_targets": "must-match-previous-receipt-sha256",
     "never_overwrite": [
       "bootstrap-only",
       "protected-paths"
@@ -36,7 +36,13 @@
       "sha256": "23ab9acce929a59458ce6e27180e36f5304aae8f54dd82a81b3235a33d8cc0b2",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "23ab9acce929a59458ce6e27180e36f5304aae8f54dd82a81b3235a33d8cc0b2",
+      "requires": [
+        "runtime/wiednik/scripts/chart_evidence.py",
+        "runtime/wiednik/scripts/diagram_evidence.py",
+        "runtime/wiednik/scripts/photo_evidence.py",
+        "runtime/wiednik/scripts/source_citations.py"
+      ]
     },
     {
       "source": "scripts/answer_question.py",
@@ -44,7 +50,19 @@
       "sha256": "fd90d4b5055cf48c4493e1d5ac690b36e72ccfb8241d1036cbb6f5a0825872dc",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "fd90d4b5055cf48c4493e1d5ac690b36e72ccfb8241d1036cbb6f5a0825872dc",
+      "requires": [
+        "runtime/wiednik/scripts/answer_presentation.py",
+        "runtime/wiednik/scripts/assess_sources.py",
+        "runtime/wiednik/scripts/chart_evidence.py",
+        "runtime/wiednik/scripts/diagram_evidence.py",
+        "runtime/wiednik/scripts/grounded_evidence.py",
+        "runtime/wiednik/scripts/photo_evidence.py",
+        "runtime/wiednik/scripts/report_boundaries.py",
+        "runtime/wiednik/scripts/search_chunks.py",
+        "runtime/wiednik/scripts/source_citations.py",
+        "runtime/wiednik/scripts/table_scope.py"
+      ]
     },
     {
       "source": "scripts/apply_chart_issue_policy.py",
@@ -52,31 +70,57 @@
       "sha256": "2c22cd10174aed0e7d948c74a372cdc48acbe9959be087216ee89dd7fadab746",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "2c22cd10174aed0e7d948c74a372cdc48acbe9959be087216ee89dd7fadab746",
+      "requires": [
+        "runtime/wiednik/scripts/build_reviewed_chart_data.py"
+      ]
     },
     {
       "source": "scripts/ask.py",
       "target": "runtime/wiednik/scripts/ask.py",
-      "sha256": "04a2d034efbb12435018e6a86dff5cf00e6e20e0c12a26cc387e831d87949b2b",
+      "sha256": "b60f75377ef9fced572f98a13acde6a4fab29d2bc10b517129add348b365a21e",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "04a2d034efbb12435018e6a86dff5cf00e6e20e0c12a26cc387e831d87949b2b",
+      "requires": [
+        "runtime/wiednik/scripts/wiednik_language.py",
+        "runtime/wiednik/scripts/search_chunks.py",
+        "runtime/wiednik/scripts/assess_evidence.py",
+        "runtime/wiednik/scripts/assess_sources.py",
+        "runtime/wiednik/scripts/answer_question.py"
+      ]
     },
     {
       "source": "scripts/ask_wiednik.py",
       "target": "runtime/wiednik/scripts/ask_wiednik.py",
-      "sha256": "faa1290757e2e7af57742e634c4b2cbc9b8bcbdb4cc18d7d2431fb0ccad88cc4",
+      "sha256": "e927f485ad0654c50f2b0d69d248bb62ab70bcc257c800fa5236b4b9ea11b0a0",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "faa1290757e2e7af57742e634c4b2cbc9b8bcbdb4cc18d7d2431fb0ccad88cc4",
+      "requires": [
+        "runtime/wiednik/scripts/ask.py",
+        "runtime/wiednik/scripts/wiednik_language.py",
+        "runtime/wiednik/scripts/wiednik_presentation.py",
+        "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json"
+      ]
     },
     {
       "source": "scripts/ask_wiednik_openai.py",
       "target": "runtime/wiednik/scripts/ask_wiednik_openai.py",
-      "sha256": "9aa4db0e7682d62c8e68f7743a89fef4b23b12bec75072c812b592033b680391",
+      "sha256": "08f6bb655a26b93e7498c551d6a94aa3a4f67244c2a3a48f8919dd3a9661a899",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "9aa4db0e7682d62c8e68f7743a89fef4b23b12bec75072c812b592033b680391",
+      "requires": [
+        "runtime/wiednik/scripts/answer_question.py",
+        "runtime/wiednik/scripts/assessment_prompt.py",
+        "runtime/wiednik/scripts/compare_wiednik_openai.py",
+        "runtime/wiednik/scripts/openai_evidence_client.py",
+        "runtime/wiednik/scripts/wiednik_language.py",
+        "runtime/wiednik/scripts/wiednik_public_presentation.py",
+        "runtime/wiednik/scripts/search_chunks.py",
+        "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json"
+      ]
     },
     {
       "source": "scripts/assess_sources.py",
@@ -84,15 +128,21 @@
       "sha256": "db26c4ebf9d98d1f74f3d6f58523f75bee0b6df3660f9e6439a115dfb98a5360",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "db26c4ebf9d98d1f74f3d6f58523f75bee0b6df3660f9e6439a115dfb98a5360",
+      "requires": [
+        "runtime/wiednik/scripts/answer_question.py"
+      ]
     },
     {
       "source": "scripts/assessment_prompt.py",
       "target": "runtime/wiednik/scripts/assessment_prompt.py",
-      "sha256": "a3778f27dba8660758cec6791ddbbea4520a442c5a84a2ee483b6068b8271079",
+      "sha256": "ba02d30603cbeb819059b52c4a91fa799b4416284150f79360065158c089fb8f",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "a3778f27dba8660758cec6791ddbbea4520a442c5a84a2ee483b6068b8271079",
+      "requires": [
+        "runtime/wiednik/scripts/grounded_evidence.py"
+      ]
     },
     {
       "source": "scripts/build_reviewed_chart_data.py",
@@ -100,7 +150,7 @@
       "sha256": "10a5ad2942599cc078c2e7f56d93b047c19c9152d2796eede95807a870604b8b",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "10a5ad2942599cc078c2e7f56d93b047c19c9152d2796eede95807a870604b8b"
     },
     {
       "source": "scripts/build_reviewed_diagram_data.py",
@@ -108,7 +158,10 @@
       "sha256": "90923408030d7011a837d8c285b67782e30cf708e2f3d6bf4b1996f2c3b35eba",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "90923408030d7011a837d8c285b67782e30cf708e2f3d6bf4b1996f2c3b35eba",
+      "requires": [
+        "runtime/wiednik/scripts/build_reviewed_chart_data.py"
+      ]
     },
     {
       "source": "scripts/build_reviewed_photo_data.py",
@@ -116,7 +169,10 @@
       "sha256": "9af2366278fcda7c45f9420fbee7a2715b1cdefe29de5ea41fec83e673b3b530",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "9af2366278fcda7c45f9420fbee7a2715b1cdefe29de5ea41fec83e673b3b530",
+      "requires": [
+        "runtime/wiednik/scripts/build_reviewed_chart_data.py"
+      ]
     },
     {
       "source": "scripts/chart_evidence.py",
@@ -124,15 +180,29 @@
       "sha256": "cbd5ad030795312618b98018ec00b65269fe73acf91272851fffbf32f227a9e4",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "cbd5ad030795312618b98018ec00b65269fe73acf91272851fffbf32f227a9e4",
+      "requires": [
+        "runtime/wiednik/scripts/apply_chart_issue_policy.py",
+        "runtime/wiednik/scripts/build_reviewed_chart_data.py"
+      ]
     },
     {
       "source": "scripts/compare_wiednik_openai.py",
       "target": "runtime/wiednik/scripts/compare_wiednik_openai.py",
-      "sha256": "43da7df4ffda9ca00dfe973f4ff5245e56759c78efea9b92dd3f5265546be341",
+      "sha256": "0c32831e976579b04f4f26b379f8bb2ec443a532130d5c5fe3f70e707c247e5c",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "43da7df4ffda9ca00dfe973f4ff5245e56759c78efea9b92dd3f5265546be341",
+      "requires": [
+        "runtime/wiednik/scripts/answer_question.py",
+        "runtime/wiednik/scripts/assessment_prompt.py",
+        "runtime/wiednik/scripts/evaluate_wiednik.py",
+        "runtime/wiednik/scripts/grounded_evidence.py",
+        "runtime/wiednik/scripts/native_evidence_policy.py",
+        "runtime/wiednik/scripts/openai_evidence_client.py",
+        "runtime/wiednik/scripts/wiednik_language.py",
+        "runtime/wiednik/scripts/wiednik_presentation.py"
+      ]
     },
     {
       "source": "scripts/diagram_evidence.py",
@@ -140,7 +210,12 @@
       "sha256": "9b4d16e550b1942c47b43f10264f99dd1e5a8dbd6a4e206a62a06b2c358347e0",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "9b4d16e550b1942c47b43f10264f99dd1e5a8dbd6a4e206a62a06b2c358347e0",
+      "requires": [
+        "runtime/wiednik/scripts/build_reviewed_chart_data.py",
+        "runtime/wiednik/scripts/build_reviewed_diagram_data.py",
+        "runtime/wiednik/scripts/chart_evidence.py"
+      ]
     },
     {
       "source": "scripts/embed_chunks.py",
@@ -148,7 +223,7 @@
       "sha256": "a2f896d535817d2e6b067b3559634a5253866ddead31368dc4d928d8db57d5e3",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "a2f896d535817d2e6b067b3559634a5253866ddead31368dc4d928d8db57d5e3"
     },
     {
       "source": "scripts/evaluate_rag.py",
@@ -156,15 +231,25 @@
       "sha256": "31c2be34116d36349184eb2791be87eeee46a4014ee3e10f54fa675d3841b64e",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "31c2be34116d36349184eb2791be87eeee46a4014ee3e10f54fa675d3841b64e",
+      "requires": [
+        "runtime/wiednik/scripts/ask.py"
+      ]
     },
     {
       "source": "scripts/evaluate_wiednik.py",
       "target": "runtime/wiednik/scripts/evaluate_wiednik.py",
-      "sha256": "27540d7a770a86ba662b0b40c9fa0e13ccb2d66da3d5e83c7253a3a6cf023afc",
+      "sha256": "c45f648879fb48f4b1bb0faf1db56f21516e0f7dd9d4f818208d0beaa3fd11cd",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "27540d7a770a86ba662b0b40c9fa0e13ccb2d66da3d5e83c7253a3a6cf023afc",
+      "requires": [
+        "runtime/wiednik/scripts/ask.py",
+        "runtime/wiednik/scripts/ask_wiednik.py",
+        "runtime/wiednik/scripts/evaluate_rag.py",
+        "runtime/wiednik/scripts/wiednik_language.py",
+        "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json"
+      ]
     },
     {
       "source": "scripts/grounded_evidence.py",
@@ -172,15 +257,25 @@
       "sha256": "3726c32024bd3801096f40501d050b68a01e831a8c8a07864ad55eaf9f320119",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "3726c32024bd3801096f40501d050b68a01e831a8c8a07864ad55eaf9f320119",
+      "requires": [
+        "runtime/wiednik/scripts/source_citations.py",
+        "runtime/wiednik/scripts/table_columns.py",
+        "runtime/wiednik/scripts/table_scope.py"
+      ]
     },
     {
       "source": "scripts/native_evidence_policy.py",
       "target": "runtime/wiednik/scripts/native_evidence_policy.py",
-      "sha256": "e1a7dd60042d95ec506e68abc86bbcacf681db87e320d02871520b90afe7a350",
+      "sha256": "b9f9588176f559c83a6a76425e55bf578371a881fcbfb7ba0ef939c94241938d",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "e1a7dd60042d95ec506e68abc86bbcacf681db87e320d02871520b90afe7a350",
+      "requires": [
+        "runtime/wiednik/scripts/answer_question.py",
+        "runtime/wiednik/scripts/grounded_evidence.py",
+        "runtime/wiednik/scripts/wiednik_language.py"
+      ]
     },
     {
       "source": "scripts/openai_evidence_client.py",
@@ -188,7 +283,7 @@
       "sha256": "91e76ae6a433424d573c9414f21df8ae8b5255a1b277cc3c8d5197f9998fbff1",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "91e76ae6a433424d573c9414f21df8ae8b5255a1b277cc3c8d5197f9998fbff1"
     },
     {
       "source": "scripts/photo_evidence.py",
@@ -196,7 +291,11 @@
       "sha256": "843395e8d4c98b30223997a6481624b3f24a63fdee7792bbc0321a206c4e4806",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "843395e8d4c98b30223997a6481624b3f24a63fdee7792bbc0321a206c4e4806",
+      "requires": [
+        "runtime/wiednik/scripts/build_reviewed_chart_data.py",
+        "runtime/wiednik/scripts/build_reviewed_photo_data.py"
+      ]
     },
     {
       "source": "scripts/report_boundaries.py",
@@ -204,7 +303,10 @@
       "sha256": "e7088feb7cb66420d6b7e10cc341d2cec655e395061be89ea2152db7e828c5e1",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "e7088feb7cb66420d6b7e10cc341d2cec655e395061be89ea2152db7e828c5e1",
+      "requires": [
+        "runtime/wiednik/scripts/search_chunks.py"
+      ]
     },
     {
       "source": "scripts/search_chunks.py",
@@ -212,15 +314,29 @@
       "sha256": "f3dcfb18f78a0cd0ad84d81c865437d9356d3b5a167c182f61b7689b2587165c",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "f3dcfb18f78a0cd0ad84d81c865437d9356d3b5a167c182f61b7689b2587165c",
+      "requires": [
+        "runtime/wiednik/scripts/chart_evidence.py",
+        "runtime/wiednik/scripts/diagram_evidence.py",
+        "runtime/wiednik/scripts/embed_chunks.py",
+        "runtime/wiednik/scripts/photo_evidence.py",
+        "runtime/wiednik/scripts/table_scope.py"
+      ]
     },
     {
       "source": "scripts/serve_wiednik.py",
       "target": "runtime/wiednik/scripts/serve_wiednik.py",
-      "sha256": "4af9ae7f01161843fe17b6b46c94116da8660c863ac831ad11e1467979f11e23",
+      "sha256": "d14cd9480789a651b8e1a3f4e14a7a7f267e239496202e31daf79dfe2cd267c1",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "4af9ae7f01161843fe17b6b46c94116da8660c863ac831ad11e1467979f11e23",
+      "requires": [
+        "runtime/wiednik/scripts/ask_wiednik_openai.py",
+        "runtime/wiednik/scripts/openai_evidence_client.py",
+        "runtime/wiednik/scripts/wiednik_language.py",
+        "runtime/wiednik/web/wiednik.html",
+        "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json"
+      ]
     },
     {
       "source": "scripts/source_citations.py",
@@ -228,7 +344,12 @@
       "sha256": "76c6e596cd4ce9baf8fedc89d7b9d479eb68411ed7c4678d33334690842f1849",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "76c6e596cd4ce9baf8fedc89d7b9d479eb68411ed7c4678d33334690842f1849",
+      "requires": [
+        "runtime/wiednik/scripts/chart_evidence.py",
+        "runtime/wiednik/scripts/diagram_evidence.py",
+        "runtime/wiednik/scripts/photo_evidence.py"
+      ]
     },
     {
       "source": "scripts/table_columns.py",
@@ -236,7 +357,10 @@
       "sha256": "a5a2161bf0eee350895010b236a1deb9e62b3f91ee31989c5977090ea6e6fdcc",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "a5a2161bf0eee350895010b236a1deb9e62b3f91ee31989c5977090ea6e6fdcc",
+      "requires": [
+        "runtime/wiednik/scripts/table_scope.py"
+      ]
     },
     {
       "source": "scripts/table_scope.py",
@@ -244,20 +368,55 @@
       "sha256": "2dfdfb7bdb7ca248f6a1176951f5de17b3c3d178f3edbcb01d0ce14f2cbe3850",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "2dfdfb7bdb7ca248f6a1176951f5de17b3c3d178f3edbcb01d0ce14f2cbe3850"
     },
     {
       "source": "scripts/wiednik_presentation.py",
       "target": "runtime/wiednik/scripts/wiednik_presentation.py",
-      "sha256": "7592c6dadd1899151e045a4627cc40d420c611b07ff3f65a0b14d5a07df1365e",
+      "sha256": "c82027cd8c3c69feb211f67af7e39a6d478eca5a585ffc9986d313d27035259d",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null
+      "previous_target_sha256": "7592c6dadd1899151e045a4627cc40d420c611b07ff3f65a0b14d5a07df1365e",
+      "requires": [
+        "runtime/wiednik/scripts/answer_question.py",
+        "runtime/wiednik/scripts/grounded_evidence.py",
+        "runtime/wiednik/scripts/wiednik_language.py"
+      ]
     },
     {
       "source": "scripts/wiednik_public_presentation.py",
       "target": "runtime/wiednik/scripts/wiednik_public_presentation.py",
-      "sha256": "16cebd980f5e836264b9ec2d019617f6e2846e4c1922663e582fff1988b03f52",
+      "sha256": "c0dec86a2e85ef1fa034d2ecb7bb412e662fa994b31ce628cf11778ac906932d",
+      "owner": "home-rag",
+      "update": "managed",
+      "previous_target_sha256": "16cebd980f5e836264b9ec2d019617f6e2846e4c1922663e582fff1988b03f52",
+      "requires": [
+        "runtime/wiednik/scripts/wiednik_presentation.py"
+      ]
+    },
+    {
+      "source": "scripts/assess_evidence.py",
+      "target": "runtime/wiednik/scripts/assess_evidence.py",
+      "sha256": "76c16e6aa65fe36933d8276d5c59f9aeb360af9e7f1ceb0585fe316672a825d4",
+      "owner": "home-rag",
+      "update": "managed",
+      "previous_target_sha256": null,
+      "requires": [
+        "runtime/wiednik/scripts/answer_question.py",
+        "runtime/wiednik/scripts/assessment_prompt.py",
+        "runtime/wiednik/scripts/chart_evidence.py",
+        "runtime/wiednik/scripts/diagram_evidence.py",
+        "runtime/wiednik/scripts/grounded_evidence.py",
+        "runtime/wiednik/scripts/native_evidence_policy.py",
+        "runtime/wiednik/scripts/photo_evidence.py",
+        "runtime/wiednik/scripts/report_boundaries.py",
+        "runtime/wiednik/scripts/wiednik_language.py"
+      ]
+    },
+    {
+      "source": "scripts/wiednik_language.py",
+      "target": "runtime/wiednik/scripts/wiednik_language.py",
+      "sha256": "236d5b552f33c47930da94e9f45c7d52df05f617bbd53815a5a8407352e0c337",
       "owner": "home-rag",
       "update": "managed",
       "previous_target_sha256": null
@@ -295,10 +454,10 @@
     {
       "source": "tests/test_wiednik_http.py",
       "target": "runtime/wiednik/tests/test_wiednik_http.py",
-      "sha256": "1b690bb27c5450ef6f72edba898e564d0c4c39db08ddd3798f39e6718a5ed4c4",
+      "sha256": "102c035d5fa695135f0bd1e42b611a76a529fbecdda9d6e96fc8160171090146",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "1b690bb27c5450ef6f72edba898e564d0c4c39db08ddd3798f39e6718a5ed4c4",
       "scope": "offline-required",
       "requires": [
         "runtime/wiednik/scripts/ask_wiednik_openai.py",
@@ -313,7 +472,7 @@
       "sha256": "28c6fad27665a72f2ad3e68fabb54ddcdca985d98c9824d260a19dc54900bfd1",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "28c6fad27665a72f2ad3e68fabb54ddcdca985d98c9824d260a19dc54900bfd1",
       "scope": "offline-required",
       "requires": [
         "runtime/wiednik/scripts/openai_evidence_client.py",
@@ -321,6 +480,9 @@
         "runtime/wiednik/scripts/answer_question.py",
         "runtime/wiednik/scripts/grounded_evidence.py",
         "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json"
+      ],
+      "external_requires": [
+        "runtime/wiednik/config/evaluation/wiednik_pl_eca_2023_28_v1.json"
       ]
     },
     {
@@ -329,7 +491,7 @@
       "sha256": "a590ee8fa21391fbe7db67fd1accb90401c66115a765f318182e9d687610ede3",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "a590ee8fa21391fbe7db67fd1accb90401c66115a765f318182e9d687610ede3",
       "scope": "offline-required",
       "requires": [
         "runtime/wiednik/scripts/ask_wiednik_openai.py",
@@ -338,6 +500,9 @@
         "runtime/wiednik/scripts/openai_evidence_client.py",
         "runtime/wiednik/scripts/wiednik_public_presentation.py",
         "runtime/wiednik/tests/test_wiednik_openai.py"
+      ],
+      "external_requires": [
+        "runtime/wiednik/config/evaluation/wiednik_pl_eca_2023_28_v1.json"
       ]
     },
     {
@@ -346,7 +511,7 @@
       "sha256": "5528e1bff16e2c1663c1a812b5cfe05b3bc4ab474d16edce1ea6b3ee25bec085",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "5528e1bff16e2c1663c1a812b5cfe05b3bc4ab474d16edce1ea6b3ee25bec085",
       "scope": "offline-required",
       "requires": [
         "runtime/wiednik/scripts/answer_question.py",
@@ -362,7 +527,7 @@
       "sha256": "b470b50bdfdfe4f46b34d39c90b9644ead87bfa349e4ed299638d9a4583ad7d5",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "b470b50bdfdfe4f46b34d39c90b9644ead87bfa349e4ed299638d9a4583ad7d5",
       "scope": "offline-required",
       "requires": [
         "runtime/wiednik/scripts/answer_question.py",
@@ -378,7 +543,7 @@
       "sha256": "deed5e195d0f76866ab21a3a603b0410646563b1302018496eaed96468c80d60",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "deed5e195d0f76866ab21a3a603b0410646563b1302018496eaed96468c80d60",
       "scope": "offline-required",
       "requires": [
         "runtime/wiednik/scripts/answer_question.py",
@@ -393,7 +558,7 @@
       "sha256": "52b8510d3ec01d6bd8a91c3dcb5588e00e1a65d466cfa4b9b8f82f80f012def5",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "52b8510d3ec01d6bd8a91c3dcb5588e00e1a65d466cfa4b9b8f82f80f012def5",
       "scope": "offline-helper",
       "requires": [
         "runtime/wiednik/scripts/compare_wiednik_openai.py",
@@ -406,7 +571,7 @@
       "sha256": "913f35badf4a1aa3ca3a3b62dcf1abdd216e597a9cbdec4049963668f826a9cc",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "913f35badf4a1aa3ca3a3b62dcf1abdd216e597a9cbdec4049963668f826a9cc",
       "scope": "offline-helper",
       "requires": [
         "runtime/wiednik/scripts/ask_wiednik_openai.py",
@@ -421,7 +586,7 @@
       "sha256": "9b52e313bbdd4e7a2f7d0497224814960666657a37305ec670010d49d5aebb0b",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "9b52e313bbdd4e7a2f7d0497224814960666657a37305ec670010d49d5aebb0b",
       "scope": "offline-fixture",
       "requires": [],
       "distribution": "approved",
@@ -436,7 +601,7 @@
       "sha256": "f6b87ba0e33760f0f4e02076684c93aca10871fbae45f3cff46b0c8289101b00",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "f6b87ba0e33760f0f4e02076684c93aca10871fbae45f3cff46b0c8289101b00",
       "scope": "offline-fixture",
       "requires": [],
       "distribution": "approved",
@@ -451,7 +616,7 @@
       "sha256": "4cf3b4f4272538e1bbce2218ed28912ec0bdede95c5e7ab9ed874f4f91b7fb25",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "4cf3b4f4272538e1bbce2218ed28912ec0bdede95c5e7ab9ed874f4f91b7fb25",
       "scope": "offline-optional",
       "requires": [
         "runtime/wiednik/scripts/evaluate_wiednik_http.py"
@@ -463,7 +628,7 @@
       "sha256": "77cbceed605c998a9ccaac69baa3437e083d863e299987de2d0e60fe4296aa0d",
       "owner": "home-rag",
       "update": "managed",
-      "previous_target_sha256": null,
+      "previous_target_sha256": "77cbceed605c998a9ccaac69baa3437e083d863e299987de2d0e60fe4296aa0d",
       "scope": "offline-optional-helper",
       "requires": [],
       "cli_requires_artifacts": [
@@ -471,6 +636,70 @@
         "eto_baseline"
       ],
       "cli_execution_approval": "pending"
+    },
+    {
+      "source": "tests/test_wiednik_evaluation.py",
+      "target": "runtime/wiednik/tests/test_wiednik_evaluation.py",
+      "sha256": "3325d39f0911cae67a75cc023dddea61bd5ff90b9631cd9f1aa15fb0bb811c88",
+      "owner": "home-rag",
+      "update": "managed",
+      "previous_target_sha256": null,
+      "scope": "offline-required",
+      "requires": [
+        "runtime/wiednik/scripts/ask.py",
+        "runtime/wiednik/scripts/evaluate_rag.py",
+        "runtime/wiednik/scripts/evaluate_wiednik.py",
+        "runtime/wiednik/tests/test_wiednik_presentation.py",
+        "runtime/wiednik/scripts/wiednik_presentation.py"
+      ],
+      "external_requires": [
+        "runtime/wiednik/config/evaluation/wiednik_pl_eca_2023_28_v1.json"
+      ]
+    },
+    {
+      "source": "tests/test_wiednik_bilingual.py",
+      "target": "runtime/wiednik/tests/test_wiednik_bilingual.py",
+      "sha256": "d68bf83dcc3ade459acfc05c2cab59ba4737f4407faed65091846b6ea2510de7",
+      "owner": "home-rag",
+      "update": "managed",
+      "previous_target_sha256": null,
+      "scope": "offline-required",
+      "distribution": "approved",
+      "provenance": {
+        "report": "ECA Special Report 28/2023 EN",
+        "pdf_url": "https://www.eca.europa.eu/ECAPublications/SR-2023-28/SR-2023-28_EN.pdf",
+        "pdf_pages": [
+          18,
+          19,
+          49
+        ],
+        "paragraphs": [
+          35,
+          36,
+          37
+        ],
+        "attribution": "docs/ETO_ATTRIBUTION.md",
+        "note": "Nagłówek i pkt 35–37 na s. 18–19, fraza terminu na s. 49, powtórzona na s. 50–51. Kontekst syntetyczny ma osobne ID i brak strony ETO."
+      },
+      "requires": [
+        "runtime/wiednik/scripts/answer_question.py",
+        "runtime/wiednik/scripts/ask_wiednik_openai.py",
+        "runtime/wiednik/scripts/compare_wiednik_openai.py",
+        "runtime/wiednik/scripts/serve_wiednik.py",
+        "runtime/wiednik/web/wiednik.html",
+        "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json"
+      ],
+      "external_requires": [
+        "runtime/wiednik/config/evaluation/wiednik_pl_eca_2023_28_v1.json",
+        "runtime/wiednik/config/demo/wiednik_en/eca_2023_28.json",
+        "runtime/wiednik/config/evaluation/wiednik_en_eca_2023_28_v1.json"
+      ],
+      "review": {
+        "basis": "Użytkownik zatwierdził dystrybucję dokładnego bloba. Zweryfikowano pkt 35–37, termin z s. 49 i osobne syntetyczne źródło.",
+        "source_commit": "7aa772b8275117cc34b37e6ca9a32f013df34eb3",
+        "sha256": "d68bf83dcc3ade459acfc05c2cab59ba4737f4407faed65091846b6ea2510de7",
+        "attribution": "docs/ETO_ATTRIBUTION.md"
+      }
     }
   ],
   "existing_verification": [
@@ -482,6 +711,15 @@
         "scripts/ui_demo_backend.py",
         "web/index.html"
       ]
+    },
+    {
+      "target": "tests/test_wiednik_ui.cjs",
+      "owner": "home-rag-public",
+      "requires": [
+        "runtime/wiednik/web/wiednik.html"
+      ],
+      "scope": "offline-required",
+      "command": "node --test tests/test_wiednik_ui.cjs"
     }
   ],
   "protected_paths": {
@@ -501,7 +739,8 @@
       "scripts/serve_ui.py",
       "scripts/ui_demo_backend.py",
       "tests/test_serve_ui.py",
-      "web/index.html"
+      "web/index.html",
+      "runtime/wiednik/config/demo/wiednik_en/eca_2023_28.json"
     ],
     "prefixes": [
       "docs/",
@@ -638,6 +877,200 @@
       "delivery_archive_sha256": null,
       "delivery_archive_size_bytes": null,
       "pending_reason": "Wymagana zgoda na użycie sprawdzonego lokalnego Image ID. Przy dostawie archiwum ustalić jego SHA256, rozmiar i dołączyć właściwe noty licencyjne."
+    },
+    {
+      "id": "eto_en_pdf",
+      "target": null,
+      "role": "source-only",
+      "edition": "en",
+      "sha256": "620c6d6798c08f27dbf2d36f5c8bc24f593dc0fc1391be23dd79bcf5db671e00",
+      "size_bytes": 2837696,
+      "required_for_http": false,
+      "required_for_http_en": false,
+      "distribution": "pending",
+      "source_repository": "home-rag",
+      "source": "data/raw/eca_2023_28/SR-2023-28_EN.pdf",
+      "attribution": "docs/ETO_ATTRIBUTION.md",
+      "pending_reason": "Wymagana odrębna ocena i zgoda na przeznaczenie artefaktu EN.",
+      "source_location": "local-file-not-a-git-blob"
+    },
+    {
+      "id": "eto_en_preparation_data",
+      "target": null,
+      "edition": "en",
+      "role": "provenance-only",
+      "required_for_http": false,
+      "required_for_http_en": false,
+      "distribution": "pending",
+      "attribution": "docs/ETO_ATTRIBUTION.md",
+      "files": [
+        {
+          "source": "data/processed/eca_2023_28/en/extraction_v010/manifest.json",
+          "sha256": "4864f6067be7e6a2395527491acc55ea46083a69e5335b44c378b92119c2628e",
+          "size_bytes": 411
+        },
+        {
+          "source": "data/processed/eca_2023_28/en/extraction_v010/pages.jsonl",
+          "sha256": "3eaa62f7341ac921e0fe8e456880f3eced54cea6a6de98af99645fa531805b0f",
+          "size_bytes": 116971
+        },
+        {
+          "source": "data/processed/eca_2023_28/en/extraction_v010/normalized_blocks.jsonl",
+          "sha256": "f027937a04a9c01c8dd3af9c6013dbe00e396b95637ee496e59a3d7f37c29691",
+          "size_bytes": 636276
+        },
+        {
+          "source": "data/processed/eca_2023_28/en/chunks_v010/chunks.jsonl",
+          "sha256": "128bcc64687590acdd8e977ce1cf2779485598e162a6eca12707ab713b22edd1",
+          "size_bytes": 1188186
+        },
+        {
+          "source": "data/processed/eca_2023_28/en/chunks_v010/chunking_report.json",
+          "sha256": "ea6a0f0901e0504b6bb7aa4c5ae1b584bc4ef3a55ad64ae0c3254fe2dae75795",
+          "size_bytes": 1141
+        }
+      ],
+      "pending_reason": "Dane pośrednie EN poza dostawą runtime’u."
+    },
+    {
+      "id": "eto_en_index",
+      "target": "runtime/wiednik/data/indexes/wiednik_en/eca_2023_28_v010/embeddings.jsonl",
+      "role": "runtime-read-only",
+      "edition": "en",
+      "sha256": "cbda517da7f895f1c6ad67e5bc099a11bbc25b66cc32b758a77647d798445916",
+      "size_bytes": 8714163,
+      "required_for_http": false,
+      "required_for_http_en": true,
+      "distribution": "pending",
+      "source_repository": "home-rag",
+      "source": "data/indexes/wiednik_en/eca_2023_28_v010/embeddings.jsonl",
+      "attribution": "docs/ETO_ATTRIBUTION.md",
+      "pending_reason": "Wymagana odrębna ocena i zgoda na przeznaczenie artefaktu EN.",
+      "source_location": "local-file-not-a-git-blob",
+      "vectors": 849,
+      "dimension": 384,
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "delivery_path": ".wiednik-local/inputs/index-en/embeddings.jsonl"
+    },
+    {
+      "id": "eto_en_embedding_report",
+      "target": "runtime/wiednik/data/indexes/wiednik_en/eca_2023_28_v010/embedding_report.json",
+      "role": "runtime-read-only",
+      "edition": "en",
+      "sha256": "34458407d0724b5c4a433643aa0a876b27f38c3d9460c53be180ab6013a214a3",
+      "size_bytes": 95137,
+      "required_for_http": false,
+      "required_for_http_en": true,
+      "distribution": "pending",
+      "source_repository": "home-rag",
+      "source": "data/indexes/wiednik_en/eca_2023_28_v010/embedding_report.json",
+      "attribution": "docs/ETO_ATTRIBUTION.md",
+      "pending_reason": "Wymagana odrębna ocena i zgoda na przeznaczenie artefaktu EN.",
+      "source_location": "local-file-not-a-git-blob",
+      "input_sha256": "128bcc64687590acdd8e977ce1cf2779485598e162a6eca12707ab713b22edd1",
+      "delivery_path": ".wiednik-local/inputs/index-en/embedding_report.json"
+    },
+    {
+      "id": "eto_en_regression_suite",
+      "target": "runtime/wiednik/config/evaluation/wiednik_en_eca_2023_28_v1.json",
+      "role": "regression-only",
+      "edition": "en",
+      "sha256": "b77fd4d55d64992158da8104fd426c1866ea9e9b33b1138042dd891a6e0d6bc1",
+      "size_bytes": 9421,
+      "required_for_http": false,
+      "required_for_http_en": false,
+      "distribution": "approved",
+      "source_repository": "home-rag",
+      "source": "config/evaluation/wiednik_en_eca_2023_28_v1.json",
+      "attribution": "docs/ETO_ATTRIBUTION.md",
+      "source_commit": "7aa772b8275117cc34b37e6ca9a32f013df34eb3",
+      "pdf_pages": [
+        18,
+        19
+      ],
+      "paragraphs": [
+        35,
+        36,
+        37
+      ],
+      "delivery_status": "pending",
+      "review": {
+        "basis": "Użytkownik zatwierdził bajty zestawu po przeglądzie kotwic z pkt 35–37 na s. 18–19 PDF EN.",
+        "reviewed_source_commit": "c6d6d9d432ae179173f448517cc026e384cd7fa2",
+        "documentation": "docs/WIEDNIK_IMPORT.md",
+        "attribution": "docs/ETO_ATTRIBUTION.md"
+      }
+    }
+  ],
+  "public_owned_updates": [
+    {
+      "source": "web/wiednik.html",
+      "source_commit": "7aa772b8275117cc34b37e6ca9a32f013df34eb3",
+      "source_sha256": "bb3e1b01ad820e5c83937c3e75cc53a66656cf9b61562c7b4adaa18f1c2d4a39",
+      "target": "runtime/wiednik/web/wiednik.html",
+      "owner": "home-rag-public",
+      "update": "manual-only",
+      "review_status": "prepared-public-owned",
+      "current_target_sha256": "fcc0ba8f004cc660edf8788a54ff839692fdccb8a38c73d578f99769f490fee0",
+      "proposed_target_sha256": "fcc0ba8f004cc660edf8788a54ff839692fdccb8a38c73d578f99769f490fee0",
+      "note": "Przygotowane publiczne UI jest już w drzewie roboczym i pozostaje KEEP."
+    },
+    {
+      "source": "config/demo/wiednik_pl/eca_2023_28.json",
+      "source_commit": "7aa772b8275117cc34b37e6ca9a32f013df34eb3",
+      "source_sha256": "53788332957866abc7576fefabc6829a21926588ee279dc65bf6c659ee1f7e10",
+      "target": "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json",
+      "owner": "home-rag-public",
+      "update": "manual-only",
+      "review_status": "approved",
+      "current_target_sha256": "53788332957866abc7576fefabc6829a21926588ee279dc65bf6c659ee1f7e10",
+      "proposed_target_sha256": "8a09f5b8d5cb7687d9ee10bd5ff9a953da1104d7b1cb0f0d492808807e455548",
+      "delivery_status": "pending",
+      "review": {
+        "basis": "Użytkownik zatwierdził dokładny SHA256 proponowanego profilu publicznego. Dostawa z docelowym importem.",
+        "documentation": "docs/WIEDNIK_IMPORT.md"
+      }
+    },
+    {
+      "source": "config/demo/wiednik_en/eca_2023_28.json",
+      "source_commit": "7aa772b8275117cc34b37e6ca9a32f013df34eb3",
+      "source_sha256": "0d77435d0ebd0a921c502f200e1f162ad4b363e17379a9936f5c378124242e0d",
+      "target": "runtime/wiednik/config/demo/wiednik_en/eca_2023_28.json",
+      "owner": "home-rag-public",
+      "update": "manual-only",
+      "review_status": "approved",
+      "current_target_sha256": null,
+      "proposed_target_sha256": "403cfbd9c426e873ebd56539390e785fe9bb8c446c59b6bd7f6258b158155734",
+      "delivery_status": "pending",
+      "review": {
+        "basis": "Użytkownik zatwierdził dokładny SHA256 proponowanego profilu publicznego. Dostawa z docelowym importem.",
+        "documentation": "docs/WIEDNIK_IMPORT.md"
+      }
+    }
+  ],
+  "english_provenance": {
+    "edition": "en",
+    "publisher": "European Court of Auditors",
+    "copyright": "© European Union, 2023",
+    "source_pdf_url": "https://www.eca.europa.eu/ECAPublications/SR-2023-28/SR-2023-28_EN.pdf",
+    "source_pdf_sha256": "620c6d6798c08f27dbf2d36f5c8bc24f593dc0fc1391be23dd79bcf5db671e00",
+    "licence": "CC BY 4.0",
+    "attribution": "docs/ETO_ATTRIBUTION.md",
+    "copyright_notice_pdf_page": 68,
+    "re_use_review": "Sprawdzić oznaczenia materiałów osób trzecich; zgoda PL nie obejmuje EN."
+  },
+  "non_imported_source_files": [
+    {
+      "source": "scripts/prepare_wiednik_native.py",
+      "reason": "Narzędzie przygotowania danych w home-rag; wymaga PDF i PyMuPDF."
+    },
+    {
+      "source": "scripts/validate_wiednik_bilingual.py",
+      "reason": "Walidacja deweloperska czyta zapisane baseline PL i retrieval EN oraz odkrywa całe tests/."
+    },
+    {
+      "source": "README_wiednik_en.md",
+      "reason": "Instrukcja deweloperska home-rag; repo publiczne utrzymuje własne instrukcje."
     }
   ]
 }

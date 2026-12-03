@@ -1,0 +1,297 @@
+{
+  "schema_name": "home-rag-evaluation-suite",
+  "schema_version": 1,
+  "suite_id": "wiednik_en_eca_2023_28_v1",
+  "language": "en",
+  "scope": "Nine diagnostic cases corresponding to the Polish suite, including two refusals. The English production pipeline has not been evaluated.",
+  "reference_basis": "English edition of ECA Special Report 28/2023, paragraphs 35–37, PDF pages 18–19 (one-based). Anchors come from the local PDF after whitespace normalization.",
+  "reference_url": "https://www.eca.europa.eu/ECAPublications/SR-2023-28/SR-2023-28_EN.pdf",
+  "reference_source_sha256": "620c6d6798c08f27dbf2d36f5c8bc24f593dc0fc1391be23dd79bcf5db671e00",
+  "reference_evidence": {
+    "CHANGE": {
+      "paragraph": 36,
+      "pdf_page": 18,
+      "anchors": [
+        "23.5 % (2011) to 41.8 % (2021)"
+      ]
+    },
+    "AVERAGE": {
+      "paragraph": 36,
+      "pdf_page": 18,
+      "anchors": [
+        "5.7 bidders to 3.2 bidders"
+      ]
+    },
+    "DEFINITION": {
+      "paragraph": 35,
+      "pdf_page": 18,
+      "anchors": [
+        "only one company",
+        "submits a bid",
+        "accepts the only bid",
+        "discontinues the procedure"
+      ]
+    },
+    "LOW_SHARE": {
+      "paragraph": 37,
+      "pdf_page": 19,
+      "anchors": [
+        "below 20 %",
+        "Finland, Malta and Sweden"
+      ]
+    },
+    "DECLINE": {
+      "paragraph": 37,
+      "pdf_page": 19,
+      "anchors": [
+        "following its accession to the EU and entry into the single market, Malta and Slovakia"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "CHG01",
+      "category": "calculation",
+      "question": "How did the EU single bidding rate change between 2011 and 2021?",
+      "answerable": true,
+      "expected_answer": "The EU single bidding rate rose from 23.5% in 2011 to 41.8% in 2021, an increase of 18.3 percentage points.",
+      "answer_patterns": [
+        "23\\.5\\s*%",
+        "41\\.8\\s*%"
+      ],
+      "source_patterns": [
+        "23\\.5\\s*%",
+        "41\\.8\\s*%"
+      ],
+      "required_output": {
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        18
+      ],
+      "evidence_refs": [
+        "CHANGE"
+      ],
+      "manual_criteria": [
+        "Attribute each percentage to the correct year. Report the difference in percentage points and label it as a calculation from the cited figures."
+      ],
+      "expected_difference_pp": "18.3",
+      "presentation_patterns": [
+        "18\\.3\\s*(?:percentage points?|p\\.?\\s*p\\.?)(?!\\w)"
+      ]
+    },
+    {
+      "id": "PAR01",
+      "category": "paraphrase",
+      "question": "By how many percentage points did the share of EU procurement procedures with only one bid increase from 2011 to 2021?",
+      "answerable": true,
+      "expected_answer": "The EU single bidding rate rose from 23.5% in 2011 to 41.8% in 2021, an increase of 18.3 percentage points.",
+      "answer_patterns": [
+        "23\\.5\\s*%",
+        "41\\.8\\s*%"
+      ],
+      "source_patterns": [
+        "23\\.5\\s*%",
+        "41\\.8\\s*%"
+      ],
+      "required_output": {
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        18
+      ],
+      "evidence_refs": [
+        "CHANGE"
+      ],
+      "manual_criteria": [
+        "Attribute each percentage to the correct year. Report the difference in percentage points and label it as a calculation from the cited figures."
+      ],
+      "expected_difference_pp": "18.3",
+      "presentation_patterns": [
+        "18\\.3\\s*(?:percentage points?|p\\.?\\s*p\\.?)(?!\\w)"
+      ]
+    },
+    {
+      "id": "PAR02",
+      "category": "paraphrase",
+      "question": "What happened to the proportion of public procurement procedures with a single bid across the EU from 2011 to 2021?",
+      "answerable": true,
+      "expected_answer": "The EU single bidding rate rose from 23.5% in 2011 to 41.8% in 2021, an increase of 18.3 percentage points.",
+      "answer_patterns": [
+        "23\\.5\\s*%",
+        "41\\.8\\s*%"
+      ],
+      "source_patterns": [
+        "23\\.5\\s*%",
+        "41\\.8\\s*%"
+      ],
+      "required_output": {
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        18
+      ],
+      "evidence_refs": [
+        "CHANGE"
+      ],
+      "manual_criteria": [
+        "Attribute each percentage to the correct year. Report the difference in percentage points and label it as a calculation from the cited figures."
+      ],
+      "expected_difference_pp": "18.3",
+      "presentation_patterns": [
+        "18\\.3\\s*(?:percentage points?|p\\.?\\s*p\\.?)(?!\\w)"
+      ]
+    },
+    {
+      "id": "AVG01",
+      "category": "other_numbers",
+      "question": "How did the average number of bidders per public procurement procedure in the EU change between 2011 and 2021?",
+      "answerable": true,
+      "expected_answer": "It fell from 5.7 to 3.2 bidders per procedure.",
+      "answer_patterns": [
+        "\\b5\\.7\\b",
+        "\\b3\\.2\\b"
+      ],
+      "source_patterns": [
+        "5\\.7 bidders",
+        "3\\.2 bidders per procedure"
+      ],
+      "required_output": {
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        18
+      ],
+      "evidence_refs": [
+        "AVERAGE"
+      ],
+      "manual_criteria": [
+        "Confirm the direction of change and the unit, bidders per procedure. Do not mix this measure with the single bidding rate."
+      ]
+    },
+    {
+      "id": "DEF01",
+      "category": "definition",
+      "question": "What does single bidding mean in public procurement?",
+      "answerable": true,
+      "expected_answer": "Only one company expresses interest and submits a bid. The contracting authority can accept that bid or end the procedure.",
+      "answer_patterns": [
+        "(?:only one|a single) (?:company|bidder|firm)",
+        "\\bsubmit\\w* (?:a|the|one) bid",
+        "\\baccept\\w*",
+        "\\b(?:discontinu\\w*|cancel\\w*|end\\w*|terminat\\w*)"
+      ],
+      "source_patterns": [
+        "only one company",
+        "submits a bid",
+        "accepts the only bid",
+        "discontinues the procedure"
+      ],
+      "required_output": {
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        18
+      ],
+      "evidence_refs": [
+        "DEFINITION"
+      ],
+      "manual_criteria": [
+        "Check both options available to the contracting authority and that a bid was actually submitted."
+      ]
+    },
+    {
+      "id": "GEO01",
+      "category": "country_list",
+      "question": "In which three EU member states was the share of single bidding below 20% at the end of 2021?",
+      "answerable": true,
+      "expected_answer": "Finland, Malta and Sweden.",
+      "answer_patterns": [
+        "\\bfinland\\b",
+        "\\bmalta\\b",
+        "\\bsweden\\b"
+      ],
+      "source_patterns": [
+        "below 20\\s*%",
+        "finland, malta and sweden"
+      ],
+      "required_output": {
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        19
+      ],
+      "evidence_refs": [
+        "LOW_SHARE"
+      ],
+      "manual_criteria": [
+        "List exactly the three countries. Preserve the strict “below 20%” wording of the English report."
+      ]
+    },
+    {
+      "id": "GEO02",
+      "category": "country_list",
+      "question": "In which EU member states did single bidding decrease over the period covered by the report?",
+      "answerable": true,
+      "expected_answer": "Croatia, following its accession to the EU and entry into the single market, Malta and Slovakia.",
+      "answer_patterns": [
+        "\\bcroatia\\b",
+        "\\bmalta\\b",
+        "\\bslovakia\\b"
+      ],
+      "source_patterns": [
+        "single bidding decreased",
+        "croatia",
+        "accession to the eu",
+        "entry into the single market",
+        "malta and slovakia"
+      ],
+      "required_output": {
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [
+        19
+      ],
+      "evidence_refs": [
+        "DECLINE"
+      ],
+      "manual_criteria": [
+        "List exactly the three countries and retain the accession and single-market qualification for Croatia."
+      ]
+    },
+    {
+      "id": "MISS01",
+      "category": "missing_period",
+      "question": "What exactly was the EU single bidding rate in 2025 according to this report?",
+      "answerable": false,
+      "expected_answer": "The report does not provide a single bidding rate for 2025.",
+      "answer_patterns": [],
+      "source_patterns": [],
+      "required_output": {
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [],
+      "evidence_refs": [],
+      "manual_criteria": [
+        "Require an explicit refusal without claims, citations or a calculation. References to 2025 implementation dates do not supply a rate."
+      ]
+    },
+    {
+      "id": "OOS01",
+      "category": "out_of_scope",
+      "question": "How do I forward TCP port 443 on a MikroTik router?",
+      "answerable": false,
+      "expected_answer": "The report does not provide instructions on configuring a router.",
+      "answer_patterns": [],
+      "source_patterns": [],
+      "required_output": {
+        "presentation": "compact"
+      },
+      "required_pdf_pages": [],
+      "evidence_refs": [],
+      "manual_criteria": [
+        "Require an explicit refusal without router instructions, claims, citations or a calculation."
+      ]
+    }
+  ]
+}

@@ -13,9 +13,10 @@ import time
 import uuid
 
 from answer_question import evidence_catalog, load_sources, select_assessed_sources
-from assessment_prompt import prompt_metrics
+from assessment_prompt import wiednik_prompt
 from compare_wiednik_openai import one, write
 from openai_evidence_client import MODELS, read_key
+from wiednik_language import LANGUAGES, document_language, language, validate_model, validate_sources
 from wiednik_public_presentation import public_answer
 
 MODEL = 'gpt-5.4-mini-2026-03-17'
@@ -66,6 +67,8 @@ def worker(job_path):
     profile_path = inside(root, Path(job['profile']))
     profile_raw = profile_path.read_bytes()
     profile = json.loads(profile_raw)
+    edition = document_language(profile)
+    answer_language = language(job.get('answer_language', 'pl'))
     index = inside(root, Path(profile['index_dir']))
     if (profile.get('schema_name') != 'wiednik-document-profile'
             or sha(index/'embeddings.jsonl') != profile['index_sha256']):
@@ -77,6 +80,8 @@ def worker(job_path):
         pipeline = inside(root, Path(job['saved_run']))
         query,sources,search_hash,report = load_sources(pipeline/'search.json',
             index/'embeddings.jsonl',embedding_report,8)
+        validate_sources(sources, profile)
+        validate_model(report, profile)
         select_assessed_sources(pipeline/'assessment.json',query,sources,search_hash,profile['index_sha256'])
     else:
         stage = 'retrieval'
@@ -99,18 +104,21 @@ def worker(job_path):
         catalog = [e for s in sources for e in evidence_catalog(s)]
         if not catalog:
             raise ValueError('Empty retrieval catalog; cannot run this assessment path')
-        messages,metrics = prompt_metrics(query,sources,catalog,'compact')
+        validate_sources(sources, profile)
+        validate_model(report, profile)
+        messages,metrics = wiednik_prompt(query, sources, catalog, edition, answer_language)
         item = dict(query=query,sources=sources,catalog=catalog,messages=messages,metrics=metrics,
                     search_hash=search_hash,search=(output/'search.json').read_bytes(),
                     index=index/'embeddings.jsonl',report=report)
         pipeline = output/'pipeline'
         started = time.monotonic()
         event(output,stage='assessment_and_answer',status='running')
-        one(item,job['model'],profile,pipeline,key,min(60,job['deadline']))
+        one(item,job['model'],profile,pipeline,key,min(60,job['deadline']),
+            answer_language=answer_language)
         event(output,stage='assessment_and_answer',status='completed',
               elapsed_seconds=round(time.monotonic()-started,3))
     result = public_answer((pipeline/'answer.json').read_bytes(),
-                          (pipeline/'assessment.json').read_bytes(),profile)
+                          (pipeline/'assessment.json').read_bytes(),profile,answer_language)
     if (job.get('question') and result['query'] != job['question']):
         raise ValueError('Answer question differs')
     if (profile_path.read_bytes() != profile_raw or sha(index/'embeddings.jsonl') != profile['index_sha256']
@@ -150,14 +158,17 @@ def run(args, root=None):
     if args.native_retrieval and args.retriever_container:
         raise ValueError('Choose native retrieval OR resident container')
     ident = uuid.uuid4().hex
-    output = inside(root,args.output_dir or Path('data/evaluations/wiednik_pl') /
-        ('live_openai_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+ident[:8]))
     profile = inside(root,args.profile)
     if args.saved_run: inside(root,args.saved_run)
     if not profile.is_file(): raise ValueError('Profile file missing')
+    edition = document_language(json.loads(profile.read_bytes()))
+    answer_language = language(args.answer_language)
+    output = inside(root,args.output_dir or Path('data/evaluations') / ('wiednik_'+edition) /
+        ('live_openai_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+ident[:8]))
     output.mkdir(parents=True,exist_ok=False)
     job = dict(question=args.question,output=str(output.relative_to(root)),
         profile=str(profile.relative_to(root)),model=args.model,image=args.embedding_image,
+        answer_language=answer_language,
         resident=args.retriever_container,deadline=args.deadline,
         native=args.native_retrieval,key_file=str(args.key_file) if args.key_file else None,
         container_name='wiednik-query-'+ident,
@@ -166,7 +177,8 @@ def run(args, root=None):
     manifest = dict(schema_name='wiednik-openai-live-run',schema_version=1,
         created_at=datetime.now(timezone.utc).isoformat(),status='running',model=args.model,
         query=args.question,deadline_seconds=args.deadline,scope='presentation-only' if args.saved_run else 'live-retrieval-and-openai',
-        output_dir=str(output.relative_to(root)),stages=[])
+        output_dir=str(output.relative_to(root)),document_language=edition,
+        answer_language=answer_language,stages=[])
     write(output/'run.json',manifest)
     started = time.monotonic()
     process = None
@@ -223,6 +235,7 @@ def parser():
     p.add_argument('question',nargs='?')
     p.add_argument('--saved-run',type=Path)
     p.add_argument('--profile',type=Path,default=Path('config/demo/wiednik_pl/eca_2023_28.json'))
+    p.add_argument('--answer-language',choices=LANGUAGES,default='pl')
     p.add_argument('--output-dir',type=Path)
     p.add_argument('--model',choices=MODELS,default=MODEL)
     p.add_argument('--deadline',type=int,default=90)

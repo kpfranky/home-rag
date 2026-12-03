@@ -14,6 +14,7 @@ import uuid
 
 import ask_wiednik_openai as live
 from openai_evidence_client import read_key
+from wiednik_language import LANGUAGES, document_language, validate_model
 
 VERSION='0.1.0'
 
@@ -36,11 +37,13 @@ class Limits:
             db.commit();return True
 
 
-def safe_result(value,expected_query):
+def safe_result(value,expected_query,edition='pl',answer_language='pl'):
     if (value.get('schema_name')!='wiednik-public-answer' or value.get('query')!=expected_query
             or type(value.get('answerable')) is not bool
             or value.get('status') not in {'answered','insufficient_evidence'}
             or not isinstance(value.get('rendered_answer'),str) or not value['rendered_answer'].strip()
+            or value.get('document_language','pl')!=edition
+            or value.get('answer_language','pl')!=answer_language
             or not isinstance(value.get('sources'),list)):
         raise ValueError('Invalid public answer')
     if value['answerable'] != bool(value['sources']):
@@ -48,11 +51,14 @@ def safe_result(value,expected_query):
     for source in value['sources']:
         if (not source.get('source_id') or not source.get('title') or not source.get('publisher')
                 or not source.get('quotes') or not source.get('pdf_pages')
+                or source.get('quote_language','pl')!=edition
                 or any(type(p) is not int or p<1 for p in source['pdf_pages'])):
             raise ValueError('Incomplete public citation')
     # Do not expose file paths, full assessment, model request, or operational logs.
     result={k:value[k] for k in ('query','answerable','rendered_answer','status')}
-    result['sources']=[{k:s[k] for k in ('source_id','publisher','title','pdf_pages','quotes')}
+    result.update(document_language=edition,answer_language=answer_language)
+    result['sources']=[{**{k:s[k] for k in ('source_id','publisher','title','pdf_pages','quotes')},
+                        'quote_language':edition}
                        for s in value['sources']]
     calculation=value.get('calculation')
     if calculation is not None and not isinstance(calculation,dict):raise ValueError('Invalid calculation')
@@ -70,18 +76,43 @@ class App:
         self.limits=Limits(self.output/'http_limits.sqlite3',args.per_minute,args.per_day)
         self.active=threading.BoundedSemaphore(1);self.log_lock=threading.Lock()
         self.profile=json.loads(live.inside(self.root,args.profile).read_bytes())
+        self.edition=document_language(self.profile)
+        self.profiles={self.edition:(args.profile,self.profile)}
+        for path in args.additional_profile:
+            profile=json.loads(live.inside(self.root,path).read_bytes())
+            edition=document_language(profile)
+            if edition in self.profiles:
+                raise ValueError('Only one profile per document language is allowed')
+            self.profiles[edition]=(path,profile)
         self.origins=set(args.origin or [])
         self.html=(self.root/'web/wiednik.html').read_text(encoding='utf-8')
+        options=''.join(f'<option value="{code}"'+(' selected' if code==self.edition else '')
+                        +f'>{code.upper()}</option>' for code in sorted(self.profiles,reverse=True))
+        self.html=self.html.replace('{{DOCUMENT_OPTIONS}}',options)
+        self.html=self.html.replace('{{ANSWER_LANGUAGE}}',args.answer_language)
 
     def preflight(self):
-        if self.profile.get('schema_name')!='wiednik-document-profile': raise ValueError('Invalid profile')
-        index=live.inside(self.root,Path(self.profile['index_dir']))
-        if live.sha(index/'embeddings.jsonl')!=self.profile['index_sha256']:
-            raise ValueError('Pinned index checksum differs')
-        if not (index/'embedding_report.json').is_file(): raise ValueError('Embedding report missing')
+        indexes, checksums = set(), set()
+        for _,profile in self.profiles.values():
+            if profile.get('schema_name')!='wiednik-document-profile': raise ValueError('Invalid profile')
+            index=live.inside(self.root,Path(profile['index_dir']))
+            checksum=profile['index_sha256']
+            if index in indexes or checksum in checksums:
+                raise ValueError('Document editions must have separate indexes')
+            indexes.add(index)
+            checksums.add(checksum)
+            if live.sha(index/'embeddings.jsonl')!=profile['index_sha256']:
+                raise ValueError('Pinned index checksum differs')
+            report=index/'embedding_report.json'
+            if not report.is_file(): raise ValueError('Embedding report missing')
+            validate_model(json.loads(report.read_bytes()), profile)
         read_key(self.args.key_file)
 
-    def ask(self,question,ident):
+    def ask(self,question,ident,document_language=None,answer_language=None):
+        edition=self.edition if document_language is None else document_language
+        response_language=self.args.answer_language if answer_language is None else answer_language
+        if edition not in LANGUAGES or edition not in self.profiles or response_language not in LANGUAGES:
+            return 400,dict(status='error',error_code='invalid_language',message='Nieobsługiwany język lub profil.')
         if not isinstance(question,str) or not 1<=len(question.strip())<=2000:
             return 400,dict(status='error',error_code='invalid_question',message='Wpisz pytanie o długości od 1 do 2000 znaków.')
         question=question.strip()
@@ -91,19 +122,23 @@ class App:
             if not self.limits.reserve(ident):
                 return 429,dict(status='error',error_code='request_limit',message='Osiągnięto limit zapytań demo. Spróbuj później.')
             destination=self.output/('http_'+ident)
-            options=[question,'--output-dir',str(destination),'--profile',str(self.args.profile),
+            profile_path,profile=self.profiles[edition]
+            options=['--output-dir',str(destination),'--profile',str(profile_path),
+                '--answer-language',response_language,
                 '--model',self.args.model,'--deadline',str(self.args.deadline),'--quiet',
                 '--embedding-image',self.args.embedding_image]
             if self.args.native_retrieval: options.append('--native-retrieval')
             if self.args.key_file: options+=['--key-file',str(self.args.key_file)]
-            config=live.parser().parse_args(options)
+            config=live.parser().parse_args([*options,'--',question])
             manifest=self.executor(config,root=self.root)
             if manifest['status']=='timed_out':
                 return 504,dict(status='error',error_code='deadline_exceeded',message=live.TIMEOUT_MESSAGE)
             if manifest['status']!='completed':
                 return 502,dict(status='error',error_code='pipeline_failed',message=live.ERROR_MESSAGE)
             value=json.loads((destination/'answer.json').read_bytes())
-            return 200,safe_result(value,question)
+            if value.get('index_sha256',profile['index_sha256'])!=profile['index_sha256']:
+                raise ValueError('Returned index differs from selected profile')
+            return 200,safe_result(value,question,edition,response_language)
         except Exception:
             return 500,dict(status='error',error_code='internal_error',message=live.ERROR_MESSAGE)
         finally:
@@ -152,7 +187,9 @@ class Handler(BaseHTTPRequestHandler):
         app=self.server.app;path=urlsplit(self.path).path
         if path=='/health':return self.send(200,dict(status='ready',service='wiednik',upstream_api_checked=False))
         if path=='/version':return self.send(200,dict(version=VERSION,revision=app.args.revision,
-            model=app.args.model,index_sha256=app.profile['index_sha256']))
+            model=app.args.model,index_sha256=app.profile['index_sha256'],
+            document_language=app.edition,answer_language=app.args.answer_language,
+            indexes={edition:profile['index_sha256'] for edition,(_,profile) in app.profiles.items()}))
         if path=='/':
             nonce=secrets.token_urlsafe(24)
             return self.send(200,app.html.replace('{{NONCE}}',nonce).encode(),'text/html; charset=utf-8',nonce)
@@ -175,8 +212,11 @@ class Handler(BaseHTTPRequestHandler):
                 raw=self.rfile.read(length)
                 if len(raw)!=length:raise ValueError('Incomplete request')
                 payload=json.loads(raw)
-                if not isinstance(payload,dict) or set(payload)!={'question'}:raise ValueError('Invalid JSON fields')
-                status,body=self.server.app.ask(payload['question'],ident)
+                if (not isinstance(payload,dict) or 'question' not in payload
+                        or set(payload)-{'question','document_language','answer_language'}
+                        or any(payload.get(k) is None for k in ('document_language','answer_language') if k in payload)):
+                    raise ValueError('Invalid JSON fields')
+                status,body=self.server.app.ask(ident=ident,**payload)
         except (ValueError,UnicodeError):
             status,body=400,dict(status='error',error_code='invalid_request',message='Niepoprawne żądanie.')
         except TimeoutError:
@@ -198,6 +238,8 @@ def parser():
     p.add_argument('--origin',action='append',help='Exact allowed external origin, e.g. https://demo.example.com')
     p.add_argument('--revision',default='uncommitted-http-preview')
     p.add_argument('--profile',type=Path,default=Path('config/demo/wiednik_pl/eca_2023_28.json'))
+    p.add_argument('--additional-profile',type=Path,action='append',default=[])
+    p.add_argument('--answer-language',choices=LANGUAGES,default='pl')
     p.add_argument('--output-dir',type=Path,default=Path('data/evaluations/wiednik_pl/http_demo'))
     p.add_argument('--key-file',type=Path)
     p.add_argument('--model',choices=live.MODELS,default=live.MODEL)

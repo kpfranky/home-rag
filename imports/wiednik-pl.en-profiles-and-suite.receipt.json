@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source_repository": "home-rag",
+  "source_commit": "7aa772b8275117cc34b37e6ca9a32f013df34eb3",
+  "delivered_at": "2026-12-02T23:11:17.983282+01:00",
+  "manifest_sha256": "4dc297fb079e9b741966941e353fd38c9ce7a0b457ccf2b4253c69796725b456",
+  "runtime_import_receipt_sha256": "d6606a4347f2c191d4f1be3f8324f15767d7a5cd37fc535554a6e895dce3e321",
+  "files": [
+    {
+      "artifact_id": "eto_en_regression_suite",
+      "source": "config/evaluation/wiednik_en_eca_2023_28_v1.json",
+      "target": "runtime/wiednik/config/evaluation/wiednik_en_eca_2023_28_v1.json",
+      "source_sha256": "b77fd4d55d64992158da8104fd426c1866ea9e9b33b1138042dd891a6e0d6bc1",
+      "sha256": "b77fd4d55d64992158da8104fd426c1866ea9e9b33b1138042dd891a6e0d6bc1",
+      "method": "exact Git blob",
+      "previous_target_sha256": null,
+      "attribution": "docs/ETO_ATTRIBUTION.md"
+    },
+    {
+      "source": "config/demo/wiednik_pl/eca_2023_28.json",
+      "target": "runtime/wiednik/config/demo/wiednik_pl/eca_2023_28.json",
+      "source_sha256": "53788332957866abc7576fefabc6829a21926588ee279dc65bf6c659ee1f7e10",
+      "sha256": "8a09f5b8d5cb7687d9ee10bd5ff9a953da1104d7b1cb0f0d492808807e455548",
+      "method": "manual public-owned delivery",
+      "transformation": "Add explicit language pl",
+      "previous_target_sha256": "53788332957866abc7576fefabc6829a21926588ee279dc65bf6c659ee1f7e10",
+      "attribution": "docs/ETO_ATTRIBUTION.md"
+    },
+    {
+      "source": "config/demo/wiednik_en/eca_2023_28.json",
+      "target": "runtime/wiednik/config/demo/wiednik_en/eca_2023_28.json",
+      "source_sha256": "0d77435d0ebd0a921c502f200e1f162ad4b363e17379a9936f5c378124242e0d",
+      "sha256": "403cfbd9c426e873ebd56539390e785fe9bb8c446c59b6bd7f6258b158155734",
+      "method": "manual public-owned delivery",
+      "transformation": "Remove development-only source_path and processed_dir",
+      "previous_target_sha256": null,
+      "attribution": "docs/ETO_ATTRIBUTION.md"
+    }
+  ]
+}

@@ -8,11 +8,12 @@ import time
 
 from answer_question import (evidence_catalog, grounded_answer, load_sources,
                              render_answer, select_assessed_sources)
-from assessment_prompt import prompt_metrics
+from assessment_prompt import prompt_metrics, wiednik_prompt
 from evaluate_wiednik import inspect
 from grounded_evidence import validate_selection
 from native_evidence_policy import refine_selection
 from openai_evidence_client import MODELS, parse_response, payload, read_key, request_selection
+from wiednik_language import LANGUAGES, document_language, language, validate_model, validate_sources
 from wiednik_presentation import present
 
 
@@ -64,7 +65,10 @@ def prepare(root, args):
         if query != case['question']:
             raise ValueError('Saved retrieval question differs from suite')
         catalog = [e for source in sources for e in evidence_catalog(source)]
-        messages, metrics = prompt_metrics(query, sources, catalog, 'compact')
+        validate_sources(sources, profile)
+        validate_model(report, profile)
+        messages, metrics = wiednik_prompt(query, sources, catalog, document_language(profile),
+                                          args.answer_language)
         prepared.append(dict(case=case, query=query, sources=sources, catalog=catalog,
                              messages=messages, metrics=metrics, search_hash=search_hash,
                              search=tracked[path], index=index, report=report))
@@ -76,17 +80,22 @@ def unchanged(tracked):
         raise ValueError('Baseline, retrieval, suite, profile or index changed')
 
 
-def one(item, model, profile, destination, key, timeout, sender=request_selection):
+def one(item, model, profile, destination, key, timeout, sender=None, *, answer_language='pl'):
+    edition = document_language(profile)
+    language(answer_language)
+    validate_sources(item['sources'], profile)
+    validate_model(item.get('report', {}), profile)
     destination.mkdir(parents=True, exist_ok=False)
     search_path = destination/'search.json'
     search_path.write_bytes(item['search'])
     request = payload(model, item['messages'], item['catalog'])
     write(destination/'request.json', request)
-    data, timing = sender(key, request, timeout)
+    data, timing = (sender or request_selection)(key, request, timeout)
     write(destination/'response.json', data)
     write(destination/'timing.json', timing)
     raw_selection = validate_selection(parse_response(data, model), item['catalog'])
-    selection, policy = refine_selection(item['query'], item['sources'], item['catalog'], raw_selection)
+    selection, policy = refine_selection(item['query'], item['sources'], item['catalog'], raw_selection,
+                                         document_language=edition)
     validate_selection(selection, item['catalog'])
     lookup = {e['evidence_id']:e for e in item['catalog']}
     ids = {lookup[eid]['source_id'] for eid in selection['direct_ids']}
@@ -112,7 +121,8 @@ def one(item, model, profile, destination, key, timeout, sender=request_selectio
         sources=selected, assessment=audit, answer=answer, presentation='compact',
         rendered_answer=render_answer(answer, selected, item['query']))
     write(destination/'answer.json', report)
-    presentation = present((destination/'answer.json').read_bytes(), assessment_path.read_bytes(), profile)
+    presentation = present((destination/'answer.json').read_bytes(), assessment_path.read_bytes(),
+                           profile, answer_language)
     write(destination/'presentation.json', presentation)
     (destination/'answer.md').write_text(presentation['rendered_answer']+'\n', encoding='utf-8')
     checks = inspect(item['case'], presentation, report, json.loads(item['search'])) if 'case' in item else None
@@ -163,7 +173,8 @@ def run(args):
                 row = dict(model=model, case_id=case_id, status='running')
                 report['api_calls_attempted'] += 1
                 try:
-                    row.update(one(item, model, profile, output/model/case_id, key, args.timeout))
+                    row.update(one(item, model, profile, output/model/case_id, key, args.timeout,
+                                   answer_language=args.answer_language))
                     row['status'] = 'completed'
                 except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
                     # Never stringify arbitrary remote errors, which may echo a credential.
@@ -198,6 +209,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--baseline', type=Path, default=Path('data/evaluations/wiednik_pl/eca_2023_28_baseline_v012'))
     p.add_argument('--profile', type=Path, default=Path('config/demo/wiednik_pl/eca_2023_28.json'))
+    p.add_argument('--answer-language', choices=LANGUAGES, default='pl')
     p.add_argument('--suite', type=Path, default=Path('config/evaluation/wiednik_pl_eca_2023_28_v1.json'))
     p.add_argument('--model', action='append', choices=MODELS)
     group = p.add_mutually_exclusive_group()
