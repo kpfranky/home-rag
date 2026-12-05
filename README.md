@@ -1,6 +1,6 @@
 # Home RAG Public
 
-**Try the local Home RAG interface with a synthetic document.**
+[Try Wiednik PL/EN](https://wiednik-demo.57element.com/) with European Court of Auditors Special Report 28/2023.
 
 Home RAG is a local document question-answering project built around scanned books and publications. It connects OCR and document structure processing to multilingual retrieval, evidence selection with a local model, deterministic table answers, and a browser interface with exact source quotes.
 
@@ -8,11 +8,15 @@ This repository owns the public demo UI and documentation. It is also the intend
 
 For the real local pipeline, the default is **evidence-first**: text answers reproduce selected source passages; supported table answers preserve the original column names and cell values. The model does not write a final free-form synthesis in this mode.
 
+![Wiednik with English selected for the interface, ECA report edition and answer. The response shows a rise from 23.5% to 41.8%, with a verbatim quote from PDF page 18.](docs/images/wiednik-chg01-en.png)
+
+*English edition, PDF page 18. Local replay of the saved CHG01 VPS validation result.* [ECA attribution](docs/ETO_ATTRIBUTION.md)
+
+## Available now — local synthetic interface demo
+
 ![Home RAG synthetic interface demo showing a table answer and its expanded source](docs/images/home-rag-demo-table.png)
 
 *Synthetic interface demo: a predefined table answer with its source expanded. No LLM is invoked in this mode; the displayed time is not an inference benchmark.*
-
-## Available now — local interface demo
 
 From the repository root, with **Python 3.11+ on macOS or Linux**:
 
@@ -135,6 +139,15 @@ European Court of Auditors Special Report 28/2023 on public procurement
 in the EU. Choose the interface language, report edition and answer
 language independently. Quotes stay in the language of the selected
 edition and cite its PDF pages.
+
+<details>
+<summary>Show the Polish CHG01 screenshot</summary>
+
+![Wiednik with Polish selected for the interface, ECA report edition and answer. The response shows an increase of 18.3 percentage points, with a verbatim quote from PDF page 21.](docs/images/wiednik-chg01-pl.png)
+
+*Polish edition, PDF page 21. Local replay of the saved CHG01 VPS validation result.* [ECA attribution](docs/ETO_ATTRIBUTION.md)
+
+</details>
 
 The server retrieves passages locally from the selected edition using
 E5. It sends your question and retrieved report excerpts to OpenAI for
