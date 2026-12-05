@@ -128,9 +128,37 @@ The developer also confirmed the three synthetic examples, source expansion and 
 - OCR can affect text and printed-page labels. PDF-page references remain separately visible.
 - The UI does not upload/index documents, open original PDF scans, provide persistent history across server restarts, or serve multiple concurrent users.
 
-## Wiednik PL — local hybrid demo
+## Wiednik PL/EN — public demo
 
-The imported Wiednik PL runtime uses the Polish European Court of Auditors report 28/2023. Its HTTP mode runs retrieval locally and sends the question and selected excerpts to OpenAI for evidence selection. [Local setup](docs/WIEDNIK_LOCAL.md) uses this checkout with separately provisioned artifacts. Public deployment and delivery of the remaining artifacts are pending.
+[Open the Wiednik demo](https://wiednik-demo.57element.com/). It covers
+European Court of Auditors Special Report 28/2023 on public procurement
+in the EU. Choose the interface language, report edition and answer
+language independently. Quotes stay in the language of the selected
+edition and cite its PDF pages.
+
+The server retrieves passages locally from the selected edition using
+E5. It sends your question and retrieved report excerpts to OpenAI for
+evidence selection, including when you run the hybrid demo on loopback.
+Sending a question requires access to OpenAI. Keep confidential and
+personal information out of questions.
+
+The VPS smoke test passed **12/12** on December 5, 2026. It covered a
+percentage-point change, a country list and a missing-data refusal in
+all four edition and answer-language combinations. A separate local
+offline run passed **123 tests** across the imported runtime, public UI
+and synthetic demo. A browser check after the HTTPS cutover exercised
+the language controls without submitting a question.
+
+The demo covers one report in two editions. The smoke results apply to
+the selected cases. Answer quality depends on the retrieved passages
+and evidence selection. The indexes, embedding reports and E5 model
+are provisioned separately. The operator approved using the EN edition
+in the public demo. Distribution of the full EN index and embedding
+report remains pending.
+
+[Polish deployment and rollback guide](docs/WIEDNIK_VPS.md) ·
+[Local PL/EN setup and validation](docs/WIEDNIK_LOCAL_PL_EN.md) ·
+[ECA attribution](docs/ETO_ATTRIBUTION.md)
 
 ## Documentation
 

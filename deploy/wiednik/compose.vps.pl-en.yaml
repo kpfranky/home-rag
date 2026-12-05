@@ -1,0 +1,64 @@
+# Use after compose.yaml with --project-directory set to the extracted release.
+name: wiednik-pl-en-vps-6c3e6c41
+
+services:
+  wiednik:
+    cpus: 1.0
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+    command:
+      - scripts/serve_wiednik.py
+      - --native-retrieval
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8766"
+      - --origin
+      - "http://127.0.0.1:8768"
+      - --origin
+      - "https://wiednik-demo.57element.com"
+      - --profile
+      - config/demo/wiednik_pl/eca_2023_28.json
+      - --additional-profile
+      - config/demo/wiednik_en/eca_2023_28.json
+      - --output-dir
+      - data/state
+      - --key-file
+      - /run/wiednik/openai.env
+      - --revision
+      - "${WIEDNIK_SOURCE_COMMIT:?Set the pinned runtime source commit}"
+    ports: !override
+      - host_ip: "127.0.0.1"
+        published: "8768"
+        target: 8766
+    volumes:
+      - type: bind
+        source: "${WIEDNIK_VPS_INDEX_DIR:?Set the absolute index directory}"
+        target: /work/data/indexes/wiednik_pl/eca_2023_28_v010
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../inputs/index-en
+        target: /work/data/indexes/wiednik_en/eca_2023_28_v010
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${WIEDNIK_VPS_E5_DIR:?Set the absolute E5 cache directory}"
+        target: /work/data/models/multilingual-e5-small
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../state
+        target: /work/data/state
+        bind:
+          create_host_path: false
